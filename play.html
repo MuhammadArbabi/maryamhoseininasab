@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بازی | کلاس نرگس</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="player">
+<div class="bar">
+  <a href="index.html#games">بازگشت به سایت</a>
+  <div class="t" id="title"></div>
+  <button type="button" id="fs">تمام‌صفحه</button>
+</div>
+<iframe id="frame" title="بازی" allow="fullscreen"></iframe>
+<script src="data.js"></script>
+<script>
+const id=new URLSearchParams(location.search).get("g");
+const g=SITE.games.find(x=>x.id===id);
+const frame=document.getElementById("frame");
+if(!g){
+  frame.remove();
+  document.body.insertAdjacentHTML("beforeend",'<div class="err"><h2>این بازی پیدا نشد</h2><p><a href="index.html#games">به فهرست بازی‌ها برگرد</a></p></div>');
+}else{
+  const s=SITE.subjects.find(x=>x.id===g.subject);
+  document.title=g.title+" | کلاس نرگس";
+  document.getElementById("title").innerHTML="";
+  const t=document.getElementById("title");t.textContent=g.title;
+  const sm=document.createElement("small");sm.textContent=(s?s.name+" · ":"")+g.lesson;t.append(sm);
+  frame.src="games/"+g.file;
+}
+document.getElementById("fs").onclick=()=>{const f=document.documentElement;
+  if(document.fullscreenElement)document.exitFullscreen();else(f.requestFullscreen||f.webkitRequestFullscreen||function(){}).call(f)};
+</script>
+</body>
+</html>
