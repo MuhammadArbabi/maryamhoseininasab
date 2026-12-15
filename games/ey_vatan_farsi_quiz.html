@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ای وطن | آزمونک فارسی</title>
+    <style>@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-Regular.ttf");font-weight:400 600}@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-Bold.ttf");font-weight:700 900}</style><style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma,Arial,sans-serif;
+            color: #39364f;
+            background: radial-gradient(circle at 10% 10%,#f8dce9,transparent 40%),radial-gradient(circle at 90% 80%,#cceee5,transparent 45%),#eeeafa;
+            min-height: 100vh;
+            line-height: 1.9
+        }
+
+        main {
+            max-width: 720px;
+            margin: auto;
+            padding: 22px 16px
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px
+        }
+
+        button,input,select {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer;
+            border: 0;
+            border-radius: 16px;
+            padding: 12px 20px;
+            background: #65539b;
+            color: white
+        }
+
+        button:focus-visible,input:focus-visible {
+            outline: 3px solid #a38bd7
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: default
+        }
+
+        .quiet {
+            background: #fff9;
+            color: #51446f;
+            border: 1px solid #d9cdec
+        }
+
+        .card {
+            background: #ffffffed;
+            border: 1px solid white;
+            border-radius: 30px;
+            padding: clamp(20px,5vw,40px);
+            box-shadow: 0 16px 60px #66558b18;
+            margin-top: 18px;
+            animation: appear .35s ease
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        h1,h2,p {
+            margin: 0 0 14px
+        }
+
+        h1 {
+            font-size: clamp(30px,7vw,46px)
+        }
+
+        h2 {
+            font-size: 23px
+        }
+
+        .center {
+            text-align: center
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e9e1fa;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 13px
+        }
+
+        .hero {
+            width: 100%;
+            height: 150px
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 5px
+        }
+
+        input,select {
+            width: 100%;
+            border: 1px solid #dcd5eb;
+            background: #faf9ff;
+            border-radius: 14px;
+            padding: 12px;
+            color: inherit
+        }
+
+        .primary {
+            width: 100%;
+            margin-top: 20px
+        }
+
+        .muted {
+            color: #746d88;
+            font-size: 13px
+        }
+
+        .progress {
+            height: 9px;
+            background: #e9e4f3;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 12px 0 24px
+        }
+
+        .progress i {
+            display: block;
+            height: 100%;
+            background: #8dbfaf;
+            transition: width .3s
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            text-align: right;
+            background: #f7f4fc;
+            color: #39364f;
+            border: 2px solid transparent;
+            margin: 9px 0
+        }
+
+        .option.chosen {
+            border-color: #8067b5;
+            background: #eae0fa
+        }
+
+        .nav {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+            margin-top: 24px
+        }
+
+        .score {
+            font-size: 40px;
+            font-weight: bold;
+            background: #e1f4ec;
+            border-radius: 24px;
+            padding: 16px;
+            margin: 15px 0
+        }
+
+        .review {
+            padding: 13px;
+            border-radius: 14px;
+            margin: 9px 0;
+            background: #e7f5ed
+        }
+
+        .wrong {
+            background: #fce7e8
+        }
+
+        .review small {
+            display: block
+        }
+
+        .stats {
+            display: flex;
+            gap: 8px
+        }
+
+        .stats div {
+            flex: 1;
+            background: #f2edf9;
+            padding: 10px;
+            border-radius: 14px;
+            text-align: center
+        }
+
+        footer {
+            text-align: center;
+            color: #746d88;
+            font-size: 12px;
+            margin: 20px
+        }
+
+        .error {
+            color: #a33b55;
+            font-size: 13px
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            header,.nav,footer,.primary {
+                display: none
+            }
+
+            .card {
+                box-shadow: none;
+                margin: 0;
+                padding: 10px
+            }
+
+            .review {
+                break-inside: avoid
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none!important;
+                transition: none!important
+            }
+        }
+
+        body {
+            background: radial-gradient(circle at 8% 12%,#f5a9cd,transparent 48%),radial-gradient(circle at 95% 85%,#78d9c1,transparent 48%),#cbb5f5;
+            color: #33234f
+        }
+
+        .card {
+            background: #fffafef5;
+            border: 2px solid #fff;
+            box-shadow: 0 18px 55px #63369b35
+        }
+
+        h1 {
+            color: #7444b3
+        }
+
+        .tag {
+            background: #dfb9fa;
+            color: #53277f;
+            font-weight: bold
+        }
+
+        button {
+            background: linear-gradient(135deg,#8250c5,#a34bb0);
+            font-weight: bold;
+            box-shadow: 0 4px 0 #59368b30
+        }
+
+        .quiet {
+            background: #f8d5eb;
+            color: #633b82
+        }
+
+        .option {
+            background: #eee0ff;
+            border-color: #dac3f5
+        }
+
+        .option:nth-child(2n) {
+            background: #d8f4ec;
+            border-color: #a9e4d4
+        }
+
+        .option.chosen {
+            background: #c4a0f3;
+            border-color: #7944b6
+        }
+
+        .progress {
+            background: #e6d0fa;
+            height: 13px
+        }
+
+        .progress i {
+            background: linear-gradient(90deg,#ec80b4,#a477df,#44bda5)
+        }
+
+        .score {
+            background: #a8ead2;
+            color: #185d50
+        }
+
+        .stats div {
+            background: #e7cafa
+        }
+
+        .review {
+            background: #c7efdf
+        }
+
+        .wrong {
+            background: #f8c8d7
+        }
+
+        input,select {
+            border: 2px solid #d7b9ef;
+            background: #fff5fc
+        }
+    </style>
+    <style id="mobile-fix">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img,svg{max-width:100%}
+input,select,textarea{font-size:16px!important}
+button{min-height:44px}
+@media(max-width:600px){body{overflow-wrap:anywhere}}
+
+main{padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+@media(max-width:600px){
+header{flex-direction:column;align-items:stretch;text-align:center;gap:6px}
+header center{display:block;font-size:12px;line-height:1.7}
+header .quiet{width:100%}
+.card{border-radius:22px;margin-top:12px;padding:18px 14px}
+h1{font-size:30px}h2{font-size:19px;line-height:1.8}
+.hero{height:110px}
+.option{padding:14px;font-size:16px}
+.nav{position:sticky;bottom:0;background:linear-gradient(transparent,#fffdf6 30%);padding-top:14px;margin:18px -4px 0}
+.nav button{flex:1}
+.score{font-size:32px}
+.stats{gap:6px}.stats div{padding:8px 4px;font-size:13px}
+.review{font-size:14px}
+}
+@media(max-width:360px){.nav{flex-direction:column}}
+</style>
+<main>
+        <header>
+            <strong>✿ باشگاه کوچک فارسی</strong>
+            <strong><center>نام آموزگار: مریم حسینی نسب<br>مدرسه مداد | کلاس نرگس</center></strong>
+            <button class="quiet" id="music" onclick="toggleMusic()">♫ موسیقی: روشن</button>
+        </header>
+        <section id="screen" class="card"></section>
+        <footer>فارسی ششم دبستان • درس ششم • ای وطن</footer>
+    </main>
+    <script>
+        const Q = [{
+            t: 'چهارگزینه‌ای',
+            q: 'شاعر «ای وطن» کیست؟',
+            o: ['سعدی', 'نادر ابراهیمی', 'فردوسی', 'حافظ'],
+            a: 'نادر ابراهیمی'
+        }, {
+            t: 'درست یا نادرست',
+            q: 'شاعر وطن را نگهبان وجود خود می‌داند.',
+            o: ['درست', 'نادرست'],
+            a: 'درست'
+        }, {
+            t: 'جای خالی',
+            q: 'در شعر، عبارت «مثل سبزی ...» را کامل کن.',
+            a: 'چمن'
+        }, {
+            t: 'واژه‌شناسی',
+            q: 'معنی «جاودانه» چیست؟',
+            o: ['همیشگی', 'کوتاه‌مدت', 'ناشناخته', 'دور'],
+            a: 'همیشگی'
+        }, {
+            t: 'دانش زبانی',
+            q: 'در عبارت «ای وطن!» منادا کدام واژه است؟',
+            o: ['ای', 'وطن', 'ای وطن', 'هیچ‌کدام'],
+            a: 'وطن'
+        }, {
+            t: 'چندپاسخی',
+            q: 'از میان گزینه‌ها دو نشانهٔ ندا را انتخاب کن.',
+            o: ['ای', 'از', 'یا', 'در'],
+            a: ['ای', 'یا']
+        }, {
+            t: 'وصل کردنی',
+            q: 'هر عبارت را به ادامهٔ مناسب آن وصل کن.',
+            pairs: [['همچو رویش', 'در بهاران'], ['همچو جان', 'در هر بدن'], ['مثل بوی', 'عطر گل‌ها']],
+            a: ['در بهاران', 'در هر بدن', 'عطر گل‌ها']
+        }, {
+            t: 'درک مطلب',
+            q: 'احساس اصلی شاعر نسبت به وطن چیست؟',
+            o: ['بی‌تفاوتی', 'دلتنگی برای سفر', 'عشق و دلبستگی', 'ترس از طبیعت'],
+            a: 'عشق و دلبستگی'
+        }, {
+            t: 'املای واژه',
+            q: 'کدام واژه از نظر املایی درست است؟',
+            o: ['قهرمان', 'غهرمان', 'قهرمانْن', 'غهرمانه'],
+            a: 'قهرمان'
+        }, {
+            t: 'متضاد',
+            q: 'مخالف واژهٔ «آزادی» چیست؟',
+            o: ['رهایی', 'اسارت', 'آرامش', 'آبادانی'],
+            a: 'اسارت'
+        }, {
+            t: 'درست یا نادرست',
+            q: 'منادا همیشه باید نشانهٔ ندا داشته باشد.',
+            o: ['درست', 'نادرست'],
+            a: 'نادرست'
+        }, {
+            t: 'تشبیه',
+            q: 'شاعر در بند سوم وطن را به کدام فصل و رویش آن مانند کرده است؟',
+            o: ['پاییز', 'زمستان', 'بهار', 'تابستان'],
+            a: 'بهار'
+        }, {
+            t: 'جای خالی',
+            q: 'در عبارت «سعدیا!» نشانهٔ ندا کدام حرف است؟',
+            a: 'ا'
+        }, {
+            t: 'چندپاسخی',
+            q: 'کدام دو عبارت دارای منادا هستند؟',
+            o: ['ای دوست!', 'باران بارید.', 'یا رب!', 'کتاب را خواندم.'],
+            a: ['ای دوست!', 'یا رب!']
+        }, {
+            t: 'مفهوم شعر',
+            q: 'صفت «باوفا» در بند پایانی شعر به چه چیزی نسبت داده شده است؟',
+            o: ['باران', 'خاک', 'قناری', 'گل'],
+            a: 'خاک'
+        }];
+        const S = document.getElementById('screen')
+          , fa = n => n.toLocaleString('fa-IR')
+          , esc = s => String(s).replace(/[&<>"']/g, c => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[c]));
+        let first = '', last = '', i = 0, ans = [], start = 0, enabled = true, ctx, timer, step = 0;
+        const melody = [60, 64, 67, 69, 67, 64, 62, 65, 69, 67, 64, 60, 57, 60, 64, 62];
+        function play() {
+            if (!enabled || timer)
+                return;
+            try {
+                ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+                ctx.resume();
+                const note = () => {
+                    let o = ctx.createOscillator()
+                      , g = ctx.createGain()
+                      , t = ctx.currentTime;
+                    o.type = 'sine';
+                    o.frequency.value = 440 * 2 ** ((melody[step++ % melody.length] - 69) / 12);
+                    g.gain.setValueAtTime(0, t);
+                    g.gain.linearRampToValueAtTime(.045, t + .12);
+                    g.gain.exponentialRampToValueAtTime(.0001, t + 1.8);
+                    o.connect(g);
+                    g.connect(ctx.destination);
+                    o.start(t);
+                    o.stop(t + 1.9)
+                }
+                ;
+                note();
+                timer = setInterval(note, 950)
+            } catch (e) {
+                enabled = false;
+                document.getElementById('music').textContent = '♫ موسیقی در دسترس نیست'
+            }
+        }
+        function toggleMusic() {
+            enabled = !enabled;
+            if (!enabled) {
+                clearInterval(timer);
+                timer = null;
+                if (ctx)
+                    ctx.suspend()
+            } else
+                play();
+            document.getElementById('music').textContent = '♫ موسیقی: ' + (enabled ? 'روشن' : 'خاموش')
+        }
+        function welcome() {
+            S.innerHTML = `<div class="center"><svg class="hero" viewBox="0 0 400 150" aria-hidden="true"><circle cx="290" cy="35" r="23" fill="#ffca75"/><path d="M0 125 Q80 20 160 125 Q240 5 400 125 V150 H0" fill="#b99ae8"/><path d="M0 130 Q100 75 200 130 T400 130 V150 H0" fill="#78d9bd"/><path d="M135 62 Q170 48 200 73 Q230 48 265 62 V120 Q230 106 200 130 Q170 106 135 120Z" fill="#fff" stroke="#a58bc5" stroke-width="3"/><path d="M200 73V130" stroke="#a58bc5" stroke-width="3"/><path d="M160 80l24 7m-24 8 24 7m32-15 24-7m-24 22 24-7" stroke="#d4c4e7" stroke-width="3" stroke-linecap="round"/></svg><span class="tag">درس ۶ • فارسی ششم</span><h1>ای وطن</h1><p>آماده‌ای با هم به دنیای واژه‌ها و شعر سفر کنیم؟</p><p class="muted">۱۵ پرسش متنوع • بدون محدودیت زمانی • کارنامه از ۲۰</p></div><form id="entry"><label for="first">نام</label><input id="first" required maxlength="60" placeholder="مثلاً باران" autocomplete="given-name"><label for="last">نام خانوادگی</label><input id="last" required maxlength="60" placeholder="مثلاً احمدی" autocomplete="family-name"><button class="primary">شروع ماجراجویی ←</button></form>`;
+            document.getElementById('entry').onsubmit = e => {
+                e.preventDefault();
+                first = document.getElementById('first').value.trim();
+                last = document.getElementById('last').value.trim();
+                if (!first || !last)
+                    return;
+                start = Date.now();
+                i = 0;
+                ans = [];
+                play();
+                render()
+            }
+        }
+        function render() {
+            let q = Q[i]
+              , v = ans[i];
+            S.innerHTML = `<div class="muted">${esc(first)} عزیز، پرسش ${fa(i + 1)} از ${fa(Q.length)}</div><div class="progress"><i style="width:${(i + 1) / Q.length * 100}%"></i></div><span class="tag">${q.t}</span><h2>${q.q}</h2><div id="choices"></div><div id="err" class="error" role="alert"></div><div class="nav"><button class="quiet" onclick="back()" ${i === 0 ? 'disabled' : ''}>→ قبلی</button><button onclick="next()">${i === Q.length - 1 ? 'دیدن کارنامه' : 'بعدی ←'}</button></div>`;
+            let c = document.getElementById('choices');
+            if (q.pairs) {
+                q.pairs.forEach( (p, j) => {
+                    let l = document.createElement('label');
+                    l.textContent = p[0];
+                    let s = document.createElement('select');
+                    s.innerHTML = '<option value="">انتخاب کن</option>' + [...q.a].reverse().map(x => `<option>${x}</option>`).join('');
+                    s.value = v?.[j] || '';
+                    s.onchange = () => {
+                        if (!Array.isArray(ans[i]))
+                            ans[i] = ['', '', ''];
+                        ans[i][j] = s.value
+                    }
+                    ;
+                    c.append(l, s)
+                }
+                )
+            } else if (q.o) {
+                q.o.forEach(x => {
+                    let b = document.createElement('button');
+                    b.className = 'option' + ((Array.isArray(v) ? v.includes(x) : v === x) ? ' chosen' : '');
+                    b.textContent = x;
+                    b.setAttribute('aria-pressed', b.classList.contains('chosen'));
+                    b.onclick = () => {
+                        if (Array.isArray(q.a)) {
+                            let a = ans[i] || [];
+                            ans[i] = a.includes(x) ? a.filter(y => y !== x) : [...a, x]
+                        } else
+                            ans[i] = x;
+                        render()
+                    }
+                    ;
+                    c.append(b)
+                }
+                )
+            } else {
+                let inp = document.createElement('input');
+                inp.placeholder = 'پاسخت را بنویس';
+                inp.value = v || '';
+                inp.oninput = () => ans[i] = inp.value;
+                c.append(inp)
+            }
+        }
+        function back() {
+            if (i > 0) {
+                i--;
+                render()
+            }
+        }
+        function next() {
+            let v = ans[i]
+              , q = Q[i];
+            if (!v || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && (q.pairs ? v.filter(Boolean).length !== q.a.length : v.length === 0))) {
+                document.getElementById('err').textContent = 'اول پاسخ این پرسش را کامل کن.';
+                return
+            }
+            if (i < Q.length - 1) {
+                i++;
+                render()
+            } else
+                result()
+        }
+        const norm = s => String(s).trim().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u064b-\u065f\u200c\s]/g, '');
+        function mark(q, v) {
+            if (q.pairs)
+                return q.a.every( (x, j) => x === v[j]);
+            if (Array.isArray(q.a))
+                return q.a.length === v.length && q.a.every(x => v.includes(x));
+            return norm(q.a) === norm(v)
+        }
+        function result() {
+            let marks = Q.map( (q, j) => mark(q, ans[j]))
+              , n = marks.filter(Boolean).length
+              , sec = Math.floor((Date.now() - start) / 1000);
+            S.innerHTML = `<div class="center"><span class="tag">کارنامهٔ یادگیری</span><h1>${n >= 12 ? '🌟 آفرین!' : '🌱 به تلاش ادامه بده!'}</h1><p>${esc(first + ' ' + last)}</p><div class="score">${fa(Math.round(n * 20 / Q.length * 100) / 100)} از ۲۰</div><div class="stats"><div>درست<br><b>${fa(n)}</b></div><div>نادرست<br><b>${fa(Q.length - n)}</b></div><div>زمان<br><b>${fa(Math.floor(sec / 60))}:${fa(sec % 60).padStart(2, '۰')}</b></div></div><p style="margin-top:16px">${n === Q.length ? 'همهٔ پرسش‌ها را درست پاسخ دادی!' : n >= 12 ? 'خیلی خوب بود؛ پاسخ‌ها را مرور کن.' : 'با مرور درس و تمرین دوباره بهتر می‌شوی.'}</p></div><h2>مرور پاسخ‌ها</h2>${Q.map( (q, j) => `<div class="review ${marks[j] ? '' : 'wrong'}"><b>${marks[j] ? '✓' : '✗'} ${fa(j + 1)}. ${q.q}</b><small>پاسخ تو: ${esc(Array.isArray(ans[j]) ? ans[j].join('، ') : ans[j])}</small><small>پاسخ درست: ${esc(q.pairs ? q.pairs.map(p => p.join(' ← ')).join('؛ ') : Array.isArray(q.a) ? q.a.join('، ') : q.a)}</small></div>`).join('')}<div class="nav"><button class="quiet" onclick="window.print()">چاپ / ذخیره کارنامه</button><button onclick="welcome()">آزمون دوباره</button></div>`;
+            window.scrollTo(0, 0)
+        }
+        welcome();
+    </script>
+</html>
+

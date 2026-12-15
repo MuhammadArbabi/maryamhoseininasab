@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مسابقه‌ی مطالعات اجتماعی: درس نهم، پیشرفت‌های علمی مسلمانان</title>
+
+<style>
+:root{--card:#ffffff;--text:#16323a;--muted:#5d7a82;--accent:#0e8a9c;--ok:#22a559;--bad:#e5484d;--chip:#e6f6f4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#17353d;--text:#eafaf7;--muted:#a5c9c9;--chip:#21474f}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--text);background:linear-gradient(135deg,#134e5e 0%,#2a9d8f 55%,#a8e063 100%);background-attachment:fixed;display:flex;justify-content:center;padding:16px;position:relative;overflow-x:hidden}
+.leaf{position:fixed;font-size:34px;opacity:.35;pointer-events:none;animation:sway 9s ease-in-out infinite}
+@keyframes sway{50%{transform:translateY(-22px) rotate(12deg)}}
+.card-wrap{width:100%;max-width:560px;margin:auto 0;align-self:flex-start}
+.card-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 6px 10px;color:#fefefe;font-size:clamp(10px,2.8vw,14px);font-weight:800;line-height:1.6}
+.card-heading span{white-space:nowrap}
+.card{position:relative;z-index:1;background:var(--card);width:100%;max-width:560px;border-radius:26px;padding:22px 18px;box-shadow:0 18px 50px rgba(5,40,45,.4);align-self:flex-start;margin:auto 0;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+h1{font-size:24px;margin:8px 0;text-align:center;font-weight:800}
+.emoji{font-size:56px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 18px;line-height:1.9}
+input[type=text]{width:100%;font:inherit;font-size:18px;padding:14px;border-radius:16px;border:2px solid var(--accent);background:var(--chip);color:var(--text);text-align:center;outline:none}
+input.okb{border-color:var(--ok)}input.badb{border-color:var(--bad)}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:18px;border:0;border-radius:16px;padding:14px;margin-top:14px;color:#fff;background:linear-gradient(90deg,#0e8a9c,#2a9d8f);cursor:pointer;box-shadow:0 6px 16px rgba(14,138,156,.4)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:var(--chip)!important;color:var(--text)!important;box-shadow:none!important;margin-top:8px!important}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
+.bar{height:10px;background:var(--chip);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a8e063,#0e8a9c);transition:width .4s}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:20px;background:var(--chip);color:var(--accent);margin-bottom:10px}
+.q{font-size:19px;font-weight:700;line-height:2;margin:0 0 10px}
+.opt{display:block;width:100%;font:inherit;font-size:16px;text-align:right;padding:12px 14px;margin-top:9px;border-radius:16px;border:2px solid transparent;background:var(--chip);color:var(--text);cursor:pointer;transition:.15s}
+.opt.sel{border-color:var(--accent)}
+.opt.ok{background:var(--ok);color:#fff}.opt.bad{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards .opt{text-align:center;font-size:17px;font-weight:700;padding:22px 8px;margin:0}
+.mt{display:block;width:100%;font:inherit;font-weight:700;padding:11px 14px;margin-top:8px;border-radius:14px;border:3px solid transparent;background:var(--chip);color:var(--text);cursor:pointer;text-align:right}
+.mt.cur{border-color:var(--accent)}
+.m0{background:#ffd166!important;color:#3a2a00!important}.m1{background:#8ecae6!important;color:#02263a!important}.m2{background:#d7bde2!important;color:#2d1038!important}.m3{background:#a7e8bd!important;color:#08301a!important}
+.sep{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
+.cr{display:flex;align-items:center;gap:8px;margin-top:9px;padding:8px 10px;border-radius:14px;background:var(--chip)}
+.cr span{flex:1;font-size:15px;line-height:1.7}
+.cb{font:inherit;font-size:14px;font-weight:700;border:2px solid transparent;border-radius:12px;padding:7px 10px;background:var(--card);color:var(--text);cursor:pointer}
+.cb.sel{border-color:var(--accent);background:var(--accent);color:#fff}
+.cr.ok{outline:3px solid var(--ok)}.cr.bad{outline:3px solid var(--bad)}
+.fb{margin-top:12px;font-weight:700;text-align:center;line-height:1.9}
+.score{font-size:34px;font-weight:800;text-align:center;color:var(--accent);margin:0}
+.level{text-align:center;font-size:18px;font-weight:800;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.g{border-radius:12px;padding:7px 0;text-align:center;font-weight:700;font-size:14px;color:#fff}
+.g.r{background:var(--ok)}.g.w{background:var(--bad)}
+.cnt{text-align:center;color:var(--muted);font-size:14px}
+.row{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;margin-top:8px;background:var(--chip);font-size:15px;line-height:1.8}
+.row b{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;text-align:center;line-height:26px;background:var(--bad)}
+.row small{display:block;color:var(--muted)}
+.note{margin-top:10px;padding:8px;font-size:14px;border-radius:14px;border:2px dashed var(--accent);text-align:center;font-weight:700;line-height:1.9}
+.hide{display:none}
+#mu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;font-size:22px;background:rgba(255,255,255,.85);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+</style>
+
+		<style>@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-Regular.ttf");font-weight:400 600}@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-Bold.ttf");font-weight:700 900}</style><style id="mobile-fix">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img,svg{max-width:100%}
+input,select,textarea{font-size:16px!important}
+button{min-height:44px}
+@media(max-width:600px){body{overflow-wrap:anywhere}}
+
+body{padding:max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
+#mu{position:fixed!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:12px;width:48px;height:48px;z-index:20}
+.card-wrap{padding-bottom:64px}
+.opt,.mt,.cb,.btn{min-height:48px}
+@media(max-width:600px){
+.card-heading{flex-wrap:wrap;justify-content:center;text-align:center;font-size:12px;gap:2px 10px}
+.card-heading span{white-space:normal}
+.card{padding:18px 14px;border-radius:22px}
+.q{font-size:17px;line-height:1.9}
+h1{font-size:21px}
+.cards{gap:8px}.cards .opt{font-size:15px;padding:16px 6px}
+.cr{flex-wrap:wrap}.cr span{flex:1 1 100%}.cr .cb{flex:1}
+.grid{grid-template-columns:repeat(5,1fr);gap:5px}
+.leaf{font-size:26px}
+}
+@media(max-width:340px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="leaf" style="top:8%;right:8%">🍃</div><div class="leaf" style="top:45%;left:4%;animation-delay:2s">🌿</div><div class="leaf" style="bottom:8%;right:15%;animation-delay:4s">🍀</div>
+<button id="mu" title="موسیقی">🔊</button>
+<div class="card-wrap"><div class="card-heading"><span>آموزگار: مریم حسینی نسب</span><span>مدرسه مداد | کلاس نرگس</span></div>
+<div class="card" id="app"></div>
+<script>
+const Q=[
+{t:'input',q:'پیامبر اسلام پس از هجرت از مکه به کدام شهر، حکومت اسلامی را تشکیل دادند؟',a:['مدینه'],show:'مدینه'},
+{t:'multi',q:'پس از رحلت پیامبر، مسلمانان برای گسترش اسلام چه کردند؟ (همه‌ی گزینه‌های درست را انتخاب کن)',o:[{t:'اسلام را به خارج از شبه‌جزیره‌ی عربستان گسترش دادند',c:1},{t:'سرزمین‌هایی از جمله ایران را به قلمرو اسلامی افزودند',c:1},{t:'از گسترش اسلام دست کشیدند',c:0},{t:'فقط در شهر مکه ماندند',c:0}]},
+{t:'cards',q:'کدام موضوع در تعالیم قرآن و اسلام، زمینه‌ساز پیشرفت مسلمانان بود؟',o:['اهمیت دادن به تفکر و آموختن علم','بی‌توجهی به دانش','کنار گذاشتن آموخته‌های گذشته','محدود کردن یادگیری'],a:0},
+{t:'match',q:'هر عبارت را به توضیح مناسب آن وصل کن. (ابتدا عبارت، سپس توضیح را انتخاب کن)',p:[['تعالیم قرآن و اسلام','اهمیت دادن به تفکر و آموختن علم'],['دانش و فنون گذشته','استفاده از آن‌ها و گسترششان در پرتو اسلام'],['سرزمین‌های اسلامی','تبدیل شدن تدریجی به کانون علمی جهان']]},
+{t:'cls',q:'موارد زیر را در دسته‌ی درست قرار بده: «عامل پیشرفت علمی» یا «نتیجه‌ی پیشرفت علمی»',cats:['عامل پیشرفت علمی 📘','نتیجه‌ی پیشرفت علمی 🌟'],it:[['اهمیت دادن به تفکر',0],['اهمیت دادن به آموختن علم',0],['استفاده از دانش و فنون گذشته',0],['تبدیل شدن سرزمین‌های اسلامی به کانون علمی جهان',1],['پدید آمدن ابداعات و اختراعات فراوان',1]]},
+{t:'multi',q:'کدام گروه‌ها در دوره‌ی گسترش اسلام ظهور و فعالیت بیشتری پیدا کردند؟ (همه‌ی گزینه‌های درست را انتخاب کن)',o:[{t:'هنرمندان',c:1},{t:'صنعتگران',c:1},{t:'دانشمندان',c:1},{t:'فیلسوفان و مهندسان',c:1},{t:'فقط کشاورزان',c:0}]},
+{t:'input',q:'مسلمانان از دانش و فنونی که از گذشته به جای مانده بود استفاده کردند و آن‌ها را در پرتو اسلام چه کردند؟',a:['گسترش دادند','گسترش'],show:'گسترش دادند'},
+{t:'cards',q:'طبق درس، سرزمین‌های اسلامی به‌تدریج به چه جایگاهی دست یافتند؟',o:['کانون علمی جهان','مرکز اصلی کشاورزی جهان','بزرگ‌ترین بندرهای جهان','مرکز استخراج نفت'],a:0},
+{t:'multi',q:'کدام عبارت‌ها درباره‌ی دستاوردهای علمی آن دوره درست است؟',o:[{t:'ابداعات و اختراعات زیادی پدید آمد',c:1},{t:'پیشرفت‌ها در زمینه‌های گوناگون بود',c:1},{t:'فعالیت علمی فقط به یک رشته محدود بود',c:0},{t:'گروه‌های گوناگونی مانند دانشمندان و مهندسان ظهور کردند',c:1}]},
+{t:'cards',q:'کدام گزینه، ترتیب درست رویدادهای مطرح‌شده در درس را نشان می‌دهد؟',o:['تشکیل حکومت اسلامی پس از هجرت؛ گسترش اسلام پس از رحلت پیامبر؛ پیشرفت علمی مسلمانان','پیشرفت علمی؛ هجرت پیامبر؛ تشکیل حکومت اسلامی','گسترش اسلام؛ تشکیل حکومت در مکه؛ پایان فعالیت علمی','ظهور دانشمندان؛ سپس هجرت پیامبر؛ تشکیل حکومت اسلامی'],a:0}
+];
+const T={input:'⌨️ پاسخ کوتاه',multi:'☑️ چندجوابی',match:'🔗 وصل‌کردنی',cls:'🗂️ دسته‌بندی',cards:'🃏 کارتی'};
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const norm=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[\s\u200c]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const app=document.getElementById('app');
+let name='',i=0,res=[];
+const $=id=>document.getElementById(id);
+
+function start(){
+  name='';i=0;res=[];
+  app.innerHTML=`<div class="emoji">📚🌟</div><h1>مسابقه‌ی مطالعات اجتماعی</h1>
+  <p class="sub">درس نهم: پیشرفت‌های علمی مسلمانان<br>${fa(Q.length)} سؤال با مدل‌های متفاوت در انتظار توست!</p>
+  <input type="text" id="nm" placeholder="اسم خودت را بنویس" maxlength="30" autocomplete="off">
+  <button class="btn" id="go" disabled>شروع بازی 🚀</button>`;
+  $('nm').oninput=()=>$('go').disabled=!$('nm').value.trim();
+  $('go').onclick=()=>{name=$('nm').value.trim();startMusic();show()};
+}
+
+function show(){
+  const q=Q[i];
+  app.innerHTML=`<div class="top"><span>سؤال ${fa(i+1)} از ${fa(Q.length)}</span><span>⭐ امتیاز: ${fa(res.filter(r=>r.ok).length)}</span></div>
+  <div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+  <span class="tag">${T[q.t]}</span><p class="q">${q.q}</p><div id="body"></div><div class="fb" id="fb"></div>
+  <button class="btn" id="ck" disabled>بررسی ✅</button><button class="btn hide" id="nx">${i===Q.length-1?'دیدن کارنامه 🏆':'سؤال بعدی ➡️'}</button>`;
+  R[q.t](q);
+}
+
+function done(ok,given,correct){
+  const q=Q[i];
+  $('fb').innerHTML=ok?'<span style="color:var(--ok)">آفرین! درست بود 🎉</span>':'<span style="color:var(--bad)">اشتباه بود 😅</span><br><small style="color:var(--muted)">پاسخ درست: '+correct+'</small>';
+  res.push({q:q.q.replace('........','…').replace(/\s*\([^)]*\)\s*$/,''),ok,given,correct});
+  $('ck').classList.add('hide');
+  const nx=$('nx');nx.classList.remove('hide');
+  nx.onclick=()=>{i++;i<Q.length?show():finish()};
+}
+
+const R={
+input(q){
+  $('body').innerHTML='<input type="text" id="in" placeholder="جوابت را بنویس" autocomplete="off">';
+  const inp=$('in'),ck=$('ck');
+  inp.oninput=()=>ck.disabled=!inp.value.trim();
+  ck.onclick=()=>{const ok=q.a.includes(norm(inp.value));inp.disabled=true;inp.classList.add(ok?'okb':'badb');done(ok,inp.value,q.show)};
+},
+multi(q){
+  const o=shuffle(q.o.map(x=>({...x}))),sel=new Set();
+  $('body').innerHTML=o.map((x,k)=>`<button class="opt" data-k="${k}">${x.t}</button>`).join('');
+  const bs=[...document.querySelectorAll('#body .opt')],ck=$('ck');
+  bs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('sel');ck.disabled=!sel.size});
+  ck.onclick=()=>{
+    const ok=o.every((x,k)=>sel.has(k)===!!x.c);
+    bs.forEach((b,k)=>{b.disabled=true;b.classList.remove('sel');if(o[k].c)b.classList.add('ok');else if(sel.has(k))b.classList.add('bad')});
+    done(ok,o.filter((x,k)=>sel.has(k)).map(x=>x.t).join('، '),o.filter(x=>x.c).map(x=>x.t).join('، '));
+  };
+},
+match(q){
+  const n=q.p.length,rights=shuffle([...Array(n).keys()]);
+  let map={},cur=null;
+  const ck=$('ck');
+  const draw=()=>{
+    const used={};Object.keys(map).forEach(l=>used[map[l]]=l);
+    $('body').innerHTML=q.p.map((p,l)=>`<button class="mt ${map[l]!==undefined?'m'+l:''} ${cur===l?'cur':''}" data-l="${l}">${p[0]}</button>`).join('')
+    +'<div class="sep">⬇️ توضیح‌ها ⬇️</div>'
+    +rights.map(r=>`<button class="mt ${used[r]!==undefined?'m'+used[r]:''}" data-r="${r}">${q.p[r][1]}</button>`).join('');
+    document.querySelectorAll('#body [data-l]').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;delete map[l];cur=l;draw()});
+    document.querySelectorAll('#body [data-r]').forEach(b=>b.onclick=()=>{
+      if(cur===null)return;const r=+b.dataset.r;
+      Object.keys(map).forEach(l=>{if(map[l]===r)delete map[l]});
+      map[cur]=r;cur=null;draw();
+    });
+    ck.disabled=Object.keys(map).length!==n;
+  };
+  draw();
+  ck.onclick=()=>{
+    const ok=q.p.every((p,l)=>map[l]===l);
+    document.querySelectorAll('#body .mt').forEach(b=>b.disabled=true);
+    done(ok,q.p.map((p,l)=>p[0]+' ← '+q.p[map[l]][1]).join(' | '),q.p.map(p=>p[0]+' ← '+p[1]).join(' | '));
+  };
+},
+cls(q){
+  const it=shuffle(q.it.map(x=>x.slice())),as={},ck=$('ck');
+  $('body').innerHTML=it.map((x,k)=>`<div class="cr" id="cr${k}"><span>${x[0]}</span>${q.cats.map((c,j)=>`<button class="cb" data-k="${k}" data-c="${j}">${c}</button>`).join('')}</div>`).join('');
+  const bs=[...document.querySelectorAll('#body .cb')];
+  bs.forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k,c=+b.dataset.c;as[k]=c;
+    bs.filter(x=>+x.dataset.k===k).forEach(x=>x.classList.toggle('sel',+x.dataset.c===c));
+    ck.disabled=Object.keys(as).length!==it.length;
+  });
+  ck.onclick=()=>{
+    let ok=true;const wrong=[];
+    it.forEach((x,k)=>{const r=as[k]===x[1];if(!r){ok=false;wrong.push(x[0])}$('cr'+k).classList.add(r?'ok':'bad')});
+    bs.forEach(b=>b.disabled=true);
+    done(ok,wrong.length?'اشتباه: '+wrong.join('، '):'',q.cats.map((c,j)=>c+': '+it.filter(x=>x[1]===j).map(x=>x[0]).join('، ')).join(' | '));
+  };
+},
+cards(q){
+  const o=shuffle(q.o.map((t,k)=>({t,c:k===q.a})));
+  $('ck').classList.add('hide');
+  $('body').innerHTML='<div class="cards">'+o.map((x,k)=>`<button class="opt" data-k="${k}">${x.t}</button>`).join('')+'</div>';
+  const bs=[...document.querySelectorAll('#body .opt')];
+  bs.forEach(b=>b.onclick=()=>{
+    const x=o[+b.dataset.k];
+    bs.forEach((y,k)=>{y.disabled=true;if(o[k].c)y.classList.add('ok')});
+    if(!x.c)b.classList.add('bad');
+    done(x.c,x.t,q.o[q.a]);
+  });
+}
+};
+
+function finish(){
+  const n=res.filter(r=>r.ok).length,p=Math.round(n/Q.length*100);
+  let lv,em;
+  if(p>=90){lv='عالی 🌟';em='🏆'}else if(p>=75){lv='خیلی خوب 👏';em='🥇'}else if(p>=55){lv='خوب 🙂';em='🥈'}else{lv='نیاز به تلاش بیشتر 💪';em='📚'}
+  const wrong=res.map((r,k)=>({r,k})).filter(x=>!x.r.ok);
+  app.innerHTML=`<div class="emoji" style="font-size:40px">${em}</div><h1 style="font-size:20px;margin:2px 0">کارنامه‌ی ${esc(name)}</h1>
+  <p class="score">${fa(n)} از ${fa(Q.length)}</p>
+  <div class="level">${fa(p)}٪ — ${lv}</div>
+  <div class="grid">${res.map((r,k)=>`<div class="g ${r.ok?'r':'w'}">${fa(k+1)} ${r.ok?'✓':'✗'}</div>`).join('')}</div>
+  <div class="cnt">✅ درست: ${fa(n)} &nbsp;|&nbsp; ❌ نادرست: ${fa(Q.length-n)}</div>
+  <div class="note">📸 از این صفحه اسکرین‌شات بگیر و برای معلمت بفرست.</div>
+  ${wrong.length?'<button class="btn ghost" id="rv">🔍 مرور پاسخ‌های اشتباه</button>':''}
+  <button class="btn ghost" id="again">🔄 بازی دوباره</button>`;
+  $('again').onclick=start;
+  if($('rv'))$('rv').onclick=()=>{
+    app.innerHTML=`<h1 style="font-size:20px">مرور پاسخ‌های اشتباه</h1>`+wrong.map(x=>`<div class="row"><b>✗</b><div>${fa(x.k+1)}) ${x.r.q}<small>پاسخ تو: ${x.r.given||'—'}</small><small>پاسخ درست: ${x.r.correct}</small></div></div>`).join('')+`<button class="btn" id="bk">⬅️ بازگشت به کارنامه</button>`;
+    $('bk').onclick=finish;
+  };
+}
+
+let ac,master,on=true,idx=3;
+function note(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.05);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+0.1)}
+function startMusic(){
+  if(ac)return;
+  try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  master=ac.createGain();master.gain.value=1;master.connect(ac.destination);
+  const sc=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
+  let n=0;
+  setInterval(()=>{
+    if(!on)return;const t=ac.currentTime;
+    idx=Math.max(0,Math.min(sc.length-1,idx+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));
+    if(Math.random()<0.8)note(sc[idx],t,1.4,0.05,'triangle');
+    if(n%8===0)note(130.81,t,5,0.04,'sine');
+    n++;
+  },650);
+}
+$('mu').onclick=function(){
+  if(!ac){on=true;startMusic();this.textContent='🔊';return}
+  on=!on;master.gain.value=on?1:0;this.textContent=on?'🔊':'🔇';
+};
+start();
+</script>
+
+		</body>
+</html>

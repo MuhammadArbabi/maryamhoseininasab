@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ماموریت سبز؛ شکار آرایه‌ها</title>
+<style>
+:root{--ink:#24312c;--muted:#65736c;--paper:#f6f7f5;--card:#fff;--line:#d9dfda;--green:#47745d;--green2:#e8f0ea;--gold:#e9dfc7;--red:#9a5148}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#edf2ed,#f8f8f5);font-family:Tahoma,"Segoe UI",sans-serif;color:var(--ink);line-height:1.9}
+.wrap{max-width:850px;margin:24px auto;padding:16px}
+.hero{background:#344d40;color:#fff;border-radius:22px;padding:24px 22px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff22;border-radius:50%;left:-45px;top:-80px}
+.hero h1{margin:0 0 5px;font-size:clamp(23px,5vw,34px)}
+.hero p{margin:0;color:#e4eee6}
+.tag{display:inline-block;background:#ffffff1c;border:1px solid #ffffff55;border-radius:30px;padding:5px 13px;margin-top:12px;font-size:15px;}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 7px 22px #26392e0a}
+.intro h2,.question h2{margin-top:0;font-size:20px}
+.mission{background:var(--green2);border-right:4px solid var(--green);padding:12px 15px;border-radius:10px;margin:12px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 18px;font-weight:bold;transition:.15s}
+.primary{background:var(--green);color:#fff}
+.primary:hover{background:#345b46}
+.option{display:block;width:100%;text-align:right;background:#f7f8f6;border:1px solid var(--line);margin:10px 0;padding:12px 15px;color:var(--ink)}
+.option:hover:not(:disabled){background:#edf3ee;border-color:#8ca995}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{background:#e4f1e7;border-color:#57936a;color:#245536}
+.option.wrong{background:#f8eae7;border-color:#c77b70;color:#813b33}
+.topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.track{height:9px;background:#e8ece8;border-radius:20px;overflow:hidden;margin:12px 0 18px}
+.fill{height:100%;width:0;background:#6d9879;transition:width .3s}
+.feedback{padding:12px 14px;border-radius:12px;margin-top:14px;background:#f1f4f1;border:1px solid var(--line)}
+.feedback.good{background:#eaf4ec;border-color:#b8d6bf}
+.feedback.bad{background:#fbefed;border-color:#e5c2bc}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.secondary{background:#edf0ed;color:#35453b}
+.hidden{display:none!important}
+.result{text-align:center}
+.score{font-size:42px;font-weight:bold;color:var(--green);line-height:1.4}
+.pill{display:inline-block;background:#eef2ee;border-radius:30px;padding:4px 12px;margin:4px;font-size:13px}
+.small{font-size:13px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:520px){.wrap{padding:10px;margin:10px auto}.panel{padding:16px}.hero{padding:20px 14px}.actions button{flex:1}}
+</style>
+<style>@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-Regular.ttf");font-weight:400 600}@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-Bold.ttf");font-weight:700 900}</style><style id="mobile-fix">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img,svg{max-width:100%}
+input,select,textarea{font-size:16px!important}
+button{min-height:44px}
+@media(max-width:600px){body{overflow-wrap:anywhere}}
+
+@media(max-width:600px){
+.wrap{padding:8px;margin:6px auto}
+.hero{border-radius:18px;padding:16px 12px}
+.hero h1{font-size:22px}
+.tag{font-size:12px;padding:4px 10px}
+.panel{padding:14px;border-radius:16px}
+.intro h2,.question h2{font-size:18px;line-height:1.9}
+.option{padding:14px;font-size:16px}
+.actions{position:sticky;bottom:0;background:linear-gradient(transparent,#fff 35%);padding:12px 0 calc(6px + env(safe-area-inset-bottom));margin-top:10px}
+.actions button{flex:1}
+.score{font-size:34px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div style="font-size:34px" aria-hidden="true">🌱 🌍 🐦</div>
+  <h1>ماموریت سبز؛ شکار آرایه‌ها</h1>
+  <p>با شناختِ مبالغه و کنایه، نگهبان واژه‌ها و زمین باش!</p>
+  <span class="tag"><center>نام آموزگار: مریم حسینی نسب<br>مدرسه مداد | کلاس نرگس</center></span>
+</header>
+
+<section id="start" class="panel intro">
+  <h2>🌳 داستان مأموریت</h2>
+  <p>در جنگل سبز، بعضی پیام‌ها پشتِ عبارت‌ها پنهان شده‌اند. برای نجات جنگل باید در هر مرحله تشخیص بدهی جمله از <b>مبالغه</b> استفاده کرده یا <b>کنایه</b>؛ گاهی هم باید معنی درست عبارت را پیدا کنی.</p>
+  <div class="mission">
+    <b>یادآوری کوتاه</b><br>
+    <b>مبالغه:</b> بزرگ‌نماییِ بیش از اندازه برای تأکید؛ مانند «آن‌قدر زباله جمع کرد که کوهی از زباله ساخته شد».<br>
+    <b>کنایه:</b> عبارتی که معنیِ آن مستقیم و ظاهری نیست؛ مانند «دست به دست هم دادند» یعنی همکاری کردند.
+  </div>
+  <p class="small">۱۲ پرسش در انتظار توست. برای هر پاسخ درست یک برگ سبز می‌گیری. با دقت بخوان و بعد گزینه را انتخاب کن.</p>
+  <button class="primary" onclick="startGame()">شروع مأموریت 🌿</button>
+</section>
+
+<section id="game" class="panel hidden">
+  <div class="topline"><span id="stage">مرحله ۱ از ۱۲</span><span>🍃 امتیاز: <b id="score">۰</b></span></div>
+  <div class="track"><div class="fill" id="progress"></div></div>
+  <div class="question">
+    <div class="pill" id="kind">تشخیص آرایه</div>
+    <h2 id="prompt"></h2>
+    <div id="choices"></div>
+    <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+    <div class="actions">
+      <button class="secondary" onclick="restartGame()">از نو شروع کن</button>
+      <button id="next" class="primary hidden" onclick="nextQuestion()">مرحله بعد ←</button>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="panel result hidden">
+  <div style="font-size:48px">🌳</div>
+  <h2>مأموریت به پایان رسید!</h2>
+  <div class="score" id="finalScore">۰ از ۱۲</div>
+  <p id="message"></p>
+  <div id="medal"></div>
+  <div class="mission"><b>پیام سبز امروز:</b><br>«دست به دست هم بدهیم» تا زمین سالم‌تر و زیباتر بماند.</div>
+  <button class="primary" onclick="restartGame()">بازی دوباره 🔄</button>
+</section>
+<footer>یاد بگیریم، درست انتخاب کنیم و از زمین مراقبت کنیم 🌍</footer>
+</div>
+<script>
+const questions = [
+ {type:"تشخیص آرایه",q:"«آن‌قدر زباله در ساحل ریخته بودند که انگار کوهی از پلاستیک ساخته‌اند.» کدام آرایه در عبارت برجسته است؟",a:["کنایه","مبالغه","تشبیه"],c:1,e:"«کوهی از پلاستیک» بزرگ‌نماییِ مقدار زباله است؛ پس مبالغه دارد."},
+ {type:"تشخیص آرایه",q:"«دانش‌آموزان برای پاکیزگی حیاط، دست به دست هم دادند.» عبارت «دست به دست هم دادند» چه آرایه‌ای دارد؟",a:["مبالغه","کنایه","واج‌آرایی"],c:1,e:"این عبارت کنایه از همکاری و همیاری است."},
+ {type:"معنی کنایه",q:"«برای نجات درختان، آستین بالا زدیم.» معنی کنایه چیست؟",a:["لباس‌هایمان را عوض کردیم","با جدیت دست به کار شدیم","از کار خسته شدیم"],c:1,e:"«آستین بالا زدن» کنایه از آماده شدن برای انجام جدیِ کار است."},
+ {type:"تشخیص آرایه",q:"«با یک نفس، تمام دودِ شهر را بیرون فرستاد!» کدام آرایه در این جمله دیده می‌شود؟",a:["مبالغه","کنایه","تضاد"],c:0,e:"بیرون فرستادن تمام دود شهر با یک نفس ممکن نیست؛ جمله اغراق‌آمیز است."},
+ {type:"معنی کنایه",q:"«وقتی دیدند رودخانه آلوده شده، کمر همت بستند.» یعنی چه؟",a:["کمرشان را با پارچه بستند","برای حل مشکل با اراده تلاش کردند","از کنار رودخانه دور شدند"],c:1,e:"«کمر همت بستن» کنایه از با اراده و جدیت شروع به کار کردن است."},
+ {type:"تشخیص آرایه",q:"«صد بار به دوستانم گفتم شیر آب را بیهوده باز نگذارند!» کدام آرایه به کار رفته است؟",a:["مبالغه","کنایه","سجع"],c:0,e:"«صد بار» در اینجا برای نشان دادن تکرار بسیار و تأکید آمده است؛ مبالغه است."},
+ {type:"تشخیص آرایه",q:"«با دیدن درختِ خشکیده، دلم آتش گرفت.» عبارت «دلم آتش گرفت» چه آرایه‌ای دارد؟",a:["مبالغه","کنایه","مراعات نظیر"],c:1,e:"«دل آتش گرفتن» کنایه از بسیار ناراحت و اندوهگین شدن است."},
+ {type:"معنی کنایه",q:"«اگر هرکس سهم خودش را در تفکیک زباله انجام دهد، بار از دوش طبیعت برداشته می‌شود.» «بار از دوش کسی برداشتن» یعنی چه؟",a:["سبک شدن مسئولیت و دشواری","بلند کردن یک بار سنگین","زیاد شدن زباله‌ها"],c:0,e:"این عبارت کنایه از کم شدن مسئولیت یا دشواری است."},
+ {type:"تشخیص آرایه",q:"«از بس درخت کاشتیم، جنگل تا آسمان قد کشید!» کدام آرایه برجسته است؟",a:["کنایه","مبالغه","تکرار"],c:1,e:"قد کشیدن جنگل تا آسمان بزرگ‌نمایی است؛ پس مبالغه دارد."},
+ {type:"معنی کنایه",q:"«برای کاهش مصرف برق، باید چشممان را باز کنیم.» منظور از «چشم باز کردن» چیست؟",a:["بیدار شدن از خواب","با دقت متوجه موضوع شدن","نگاه کردن به چراغ"],c:1,e:"«چشم باز کردن» در این جمله کنایه از آگاه و هوشیار شدن است."},
+ {type:"تشخیص آرایه",q:"«این رودخانه از شدت آلودگی، هزار بار فریاد می‌زند!» کدام آرایه به کار رفته است؟",a:["مبالغه","کنایه","تناسب"],c:0,e:"رودخانه واقعاً فریاد نمی‌زند و «هزار بار» نیز بزرگ‌نمایی است؛ آرایه مورد نظر مبالغه است."},
+ {type:"جمع‌بندی",q:"کدام گزینه یک نمونهٔ روشن از کنایه است؟",a:["آن‌قدر آب هدر رفت که دریا خشک شد.","برای پاک‌سازی طبیعت، دست به کار شدیم.","کوهی از برگ در حیاط جمع شد."],c:1,e:"«دست به کار شدن» کنایه از شروع کردن به انجام کاری است. دو گزینه دیگر بزرگ‌نمایی دارند."}
+];
+let index=0, score=0, locked=false;
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function startGame(){document.getElementById('start').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('game').classList.remove('hidden');index=0;score=0;render()}
+function render(){
+ locked=false;const q=questions[index];
+ document.getElementById('stage').textContent=`مرحله ${fa(index+1)} از ${fa(questions.length)}`;
+ document.getElementById('score').textContent=fa(score);
+ document.getElementById('progress').style.width=(index/questions.length*100)+'%';
+ document.getElementById('kind').textContent=q.type;
+ document.getElementById('prompt').textContent=q.q;
+ document.getElementById('feedback').className='feedback hidden';
+ document.getElementById('feedback').textContent='';
+ document.getElementById('next').classList.add('hidden');
+ const box=document.getElementById('choices');box.innerHTML='';
+ q.a.forEach((choice,i)=>{const b=document.createElement('button');b.className='option';b.textContent='◯  '+choice;b.onclick=()=>answer(i);box.appendChild(b)});
+}
+function answer(chosen){
+ if(locked)return;locked=true;const q=questions[index],buttons=[...document.querySelectorAll('.option')],fb=document.getElementById('feedback');
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c){b.classList.add('correct');b.textContent='✓  '+q.a[i]}else if(i===chosen){b.classList.add('wrong');b.textContent='✕  '+q.a[i]}});
+ const good=chosen===q.c;if(good)score++;
+ document.getElementById('score').textContent=fa(score);
+ fb.className='feedback '+(good?'good':'bad');
+ fb.innerHTML=(good?'🌿 آفرین! پاسخ درست است. ':'🍂 این بار نشد؛ با هم یاد می‌گیریم. ')+q.e;
+ document.getElementById('next').classList.remove('hidden');
+ document.getElementById('next').textContent=index===questions.length-1?'دیدن نتیجه ←':'مرحله بعد ←';
+}
+function nextQuestion(){if(index<questions.length-1){index++;render()}else finish()}
+function finish(){
+ document.getElementById('game').classList.add('hidden');document.getElementById('result').classList.remove('hidden');
+ document.getElementById('progress').style.width='100%';
+ document.getElementById('finalScore').textContent=fa(score)+' از '+fa(questions.length);
+ let msg=score>=10?'درخشان بودی! تو یک نگهبان آگاهِ واژه‌ها و زمین هستی.':score>=7?'آفرین! بیشتر آرایه‌ها را خوب تشخیص دادی؛ کمی تمرین بیشتر تو را قوی‌تر می‌کند.':'تلاش خوبی کردی! تعریف‌ها را یک بار دیگر بخوان و دوباره وارد مأموریت شو.';
+ document.getElementById('message').textContent=msg;
+ document.getElementById('medal').innerHTML=score>=10?'<span class="pill">🏅 نشان نگهبان سبز</span>':score>=7?'<span class="pill">🍃 نشان دوستدار طبیعت</span>':'<span class="pill">🌱 نشان تلاشگر سبز</span>';
+}
+function restartGame(){document.getElementById('result').classList.add('hidden');document.getElementById('game').classList.add('hidden');document.getElementById('start').classList.remove('hidden');}
+</script>
+</body>
+</html>

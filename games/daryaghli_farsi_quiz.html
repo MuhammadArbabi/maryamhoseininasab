@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دریاقلی | آزمونک فارسی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;color:#23445a;background:radial-gradient(circle at 8% 12%,#ffc58e,transparent 48%),radial-gradient(circle at 95% 85%,#73c9ed,transparent 55%),#b7e6df;min-height:100vh;line-height:1.9}
+main{max-width:720px;margin:auto;padding:22px 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:16px;padding:12px 20px;background:linear-gradient(135deg,#167e9c,#278e83);color:white;font-weight:bold}
+button:focus-visible,input:focus-visible{outline:3px solid #a38bd7}
+button:disabled{opacity:.5;cursor:default}
+.quiet{background:#d9f3f4;color:#205d70;border:1px solid #b5dce2}
+.card{background:#fffdf6f5;border:2px solid #fff;border-radius:30px;padding:clamp(20px,5vw,40px);box-shadow:0 18px 55px #276a8235;margin-top:18px;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,p{margin:0 0 14px}
+h1{font-size:clamp(30px,7vw,46px);color:#176b88}
+h2{font-size:23px}
+.center{text-align:center}
+.tag{display:inline-block;background:#ffe0a6;color:#79501b;padding:4px 14px;border-radius:30px;font-size:13px;font-weight:bold}
+.hero{width:100%;height:150px}
+label{display:block;margin:12px 0 5px}
+input,select{width:100%;border:2px solid #a9d5e3;background:#f5fcff;border-radius:14px;padding:12px;color:inherit}
+.primary{width:100%;margin-top:20px}
+.muted{color:#746d88;font-size:13px}
+.progress{height:13px;background:#d6e9ef;border-radius:10px;overflow:hidden;margin:12px 0 24px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#f5b76e,#4cb8c7,#238e83);transition:width .3s}
+.option{display:block;width:100%;text-align:right;background:#e0f3ff;color:#23445a;border:2px solid #a7d9f0;margin:9px 0}
+.option:nth-child(2n){background:#fff0d6;border-color:#f4d19a}
+.option.chosen{background:#9bdfda;border-color:#167e83}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:24px}
+.score{font-size:40px;font-weight:bold;background:#a9e4d7;color:#185d50;border-radius:24px;padding:16px;margin:15px 0}
+.review{padding:13px;border-radius:14px;margin:9px 0;background:#d4f1e5}
+.wrong{background:#ffddd2}
+.review small{display:block}
+.stats{display:flex;gap:8px}
+.stats div{flex:1;background:#d9eff8;padding:10px;border-radius:14px;text-align:center}
+footer{text-align:center;color:#746d88;font-size:12px;margin:20px}
+.error{color:#a33b55;font-size:13px}
+@media print{body{background:white}header,.nav,footer,.primary{display:none}.card{box-shadow:none;margin:0;padding:10px}.review{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-Regular.ttf");font-weight:400 600}@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-Bold.ttf");font-weight:700 900}</style><style id="mobile-fix">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img,svg{max-width:100%}
+input,select,textarea{font-size:16px!important}
+button{min-height:44px}
+@media(max-width:600px){body{overflow-wrap:anywhere}}
+
+main{padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+@media(max-width:600px){
+header{flex-direction:column;align-items:stretch;text-align:center;gap:6px}
+header center{display:block;font-size:12px;line-height:1.7}
+header .quiet{width:100%}
+.card{border-radius:22px;margin-top:12px;padding:18px 14px}
+h1{font-size:30px}h2{font-size:19px;line-height:1.8}
+.hero{height:110px}
+.option{padding:14px;font-size:16px}
+.nav{position:sticky;bottom:0;background:linear-gradient(transparent,#fffdf6 30%);padding-top:14px;margin:18px -4px 0}
+.nav button{flex:1}
+.score{font-size:32px}
+.stats{gap:6px}.stats div{padding:8px 4px;font-size:13px}
+.review{font-size:14px}
+}
+@media(max-width:360px){.nav{flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<strong>✿ باشگاه قهرمانان فارسی</strong>
+<strong><center>نام آموزگار: مریم حسینی نسب<br>مدرسه مداد | کلاس نرگس</center></strong>
+<button class="quiet" id="music" onclick="toggleMusic()">♫ موسیقی: روشن</button>
+</header>
+<section id="screen" class="card"></section>
+<footer>فارسی ششم دبستان • درس هشتم • دریاقلی</footer>
+</main>
+<script>
+const Q=[
+{"t":"چهارگزینه‌ای","q":"نام خانوادگی دریاقلی چه بود؟","a":"سورانی","o":["ترکی","سورانی","ابراهیمی","اکبری"]},
+{"t":"جای خالی","q":"دریاقلی با چه وسیله‌ای خود را به شهر رساند؟ (یک واژه)","a":"دوچرخه"},
+{"t":"درست یا نادرست","q":"شغل دریاقلی کشاورزی بود.","a":"نادرست","o":["درست","نادرست"]},
+{"t":"درک مطلب","q":"دریاقلی چرا مردم آبادان را باخبر کرد؟","a":"برای جلوگیری از سقوط شهر","o":["برای یافتن فرزندش","برای جلوگیری از سقوط شهر","برای فروش خودرو","برای سفر به شهر دیگر"]},
+{"t":"چندپاسخی","q":"دو ویژگی دریاقلی را انتخاب کن.","a":["هوشیاری","فداکاری"],"o":["هوشیاری","خودخواهی","فداکاری","بی‌تفاوتی"]},
+{"t":"واژه‌شناسی","q":"معنی «فرسوده» چیست؟","a":"کهنه و ازکارافتاده","o":["نو و تازه","کهنه و ازکارافتاده","پاک و تمیز","بزرگ و محکم"]},
+{"t":"وصل‌کردنی","q":"هر نشانه را به کاربرد مناسب آن وصل کن.","a":["پایان جملهٔ خبری","درنگ کوتاه","پایان جملهٔ پرسشی"],"pairs":[["نقطه (.)","پایان جملهٔ خبری"],["ویرگول (،)","درنگ کوتاه"],["علامت سؤال (؟)","پایان جملهٔ پرسشی"]]},
+{"t":"املای واژه","q":"کدام واژه درست نوشته شده است؟","a":"محاصره","o":["مهاصره","محاسره","محاصره","مهاسره"]},
+{"t":"تشبیه","q":"در عبارت «دریاقلی همچون دریایی خروشان بود»، دریاقلی به چه چیزی تشبیه شده است؟","a":"دریای خروشان","o":["کوه بلند","دریای خروشان","رود آرام","باد بهاری"]},
+{"t":"درست یا نادرست","q":"آرش و دریاقلی هر دو برای پاسداری از میهن فداکاری کردند.","a":"درست","o":["درست","نادرست"]},
+{"t":"نشانه‌گذاری","q":"در پایان جملهٔ «آفرین بر دریاقلی» کدام نشانه مناسب‌تر است؟","a":"!","o":["؟","،","!",":"]},
+{"t":"متضاد","q":"مخالف «پیروزی» کدام است؟","a":"شکست","o":["کوشش","شکست","آرامش","نجات"]},
+{"t":"دانش زبانی","q":"پیش از نقل قول مستقیم از کدام نشانه استفاده می‌کنیم؟","a":"دو نقطه","o":["ویرگول","علامت سؤال","دو نقطه","نقطه"]},
+{"t":"جای خالی","q":"نام شهری که دریاقلی به نجات آن کمک کرد، چه بود؟","a":"آبادان"},
+{"t":"درک مطلب","q":"نویسندهٔ درس دریاقلی کیست؟","a":"محمدرضا ترکی","o":["محمدرضا ترکی","نادر ابراهیمی","سعدی","فردوسی"]}
+];
+const S=document.getElementById('screen');
+const fa=n=>n.toLocaleString('fa-IR');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let first='',last='',i=0,ans=[],start=0,enabled=true,ctx,timer,step=0;
+const melody=[62,69,74,76,74,69,66,69,64,71,76,78,76,71,67,66];
+function play(){
+ if(!enabled||timer)return;
+ try{
+  ctx=ctx||(new(window.AudioContext||window.webkitAudioContext)());
+  ctx.resume();
+  const note=()=>{
+   let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
+   o.type='triangle';
+   o.frequency.value=440*2**((melody[step++%melody.length]-69)/12);
+   g.gain.setValueAtTime(0,t);
+   g.gain.linearRampToValueAtTime(.025,t+.035);
+   g.gain.exponentialRampToValueAtTime(.0001,t+2.1);
+   o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+2.2);
+  };
+  note();timer=setInterval(note,1150);
+ }catch(e){enabled=false;document.getElementById('music').textContent='♫ موسیقی در دسترس نیست'}
+}
+function toggleMusic(){
+ enabled=!enabled;
+ if(!enabled){clearInterval(timer);timer=null;if(ctx)ctx.suspend()}
+ else play();
+ document.getElementById('music').textContent='♫ موسیقی: '+(enabled?'روشن':'خاموش');
+}
+function welcome(){
+ S.innerHTML=`
+ <div class="center">
+ <svg class="hero" viewBox="0 0 400 150" aria-hidden="true">
+ <circle cx="290" cy="35" r="23" fill="#ffca75"/>
+ <path d="M0 125 Q80 20 160 125 Q240 5 400 125 V150 H0" fill="#91cde6"/>
+ <path d="M0 130 Q100 75 200 130 T400 130 V150 H0" fill="#72c7ba"/>
+ <path d="M135 62 Q170 48 200 73 Q230 48 265 62 V120 Q230 106 200 130 Q170 106 135 120Z" fill="#fff" stroke="#3986a0" stroke-width="3"/>
+ <path d="M200 73V130" stroke="#3986a0" stroke-width="3"/>
+ <path d="M160 80l24 7m-24 8 24 7m32-15 24-7m-24 22 24-7" stroke="#a7d9e7" stroke-width="3" stroke-linecap="round"/>
+ </svg>
+ <span class="tag">درس ۸ • فارسی ششم</span>
+ <h1>دریاقلی</h1>
+ <p>آماده‌ای داستان یک قهرمان فداکار را مرور کنیم؟</p>
+ <p class="muted">۱۵ پرسش متنوع • بدون محدودیت زمانی • کارنامه از ۲۰</p>
+ </div>
+ <form id="entry">
+ <label for="first">نام</label><input id="first" required maxlength="60" placeholder="مثلاً باران" autocomplete="given-name">
+ <label for="last">نام خانوادگی</label><input id="last" required maxlength="60" placeholder="مثلاً احمدی" autocomplete="family-name">
+ <button class="primary">شروع ماجراجویی ←</button>
+ </form>`;
+ document.getElementById('entry').onsubmit=e=>{
+  e.preventDefault();
+  first=document.getElementById('first').value.trim();
+  last=document.getElementById('last').value.trim();
+  if(!first||!last)return;
+  start=Date.now();i=0;ans=[];play();render();
+ };
+}
+function render(){
+ let q=Q[i],v=ans[i];
+ S.innerHTML=`
+ <div class="muted">${esc(first)} عزیز، پرسش ${fa(i+1)} از ${fa(Q.length)}</div>
+ <div class="progress"><i style="width:${(i+1)/Q.length*100}%"></i></div>
+ <span class="tag">${q.t}</span><h2>${q.q}</h2>
+ <div id="choices"></div><div id="err" class="error" role="alert"></div>
+ <div class="nav">
+ <button class="quiet" onclick="back()" ${i===0?'disabled':''}>→ قبلی</button>
+ <button onclick="next()">${i===Q.length-1?'دیدن کارنامه':'بعدی ←'}</button>
+ </div>`;
+ let c=document.getElementById('choices');
+ if(q.pairs){
+  q.pairs.forEach((p,j)=>{
+   let l=document.createElement('label');l.textContent=p[0];
+   let s=document.createElement('select');
+   s.innerHTML='<option value="">انتخاب کن</option>'+[...q.a].reverse().map(x=>`<option>${x}</option>`).join('');
+   s.value=v?.[j]||'';
+   s.onchange=()=>{if(!Array.isArray(ans[i]))ans[i]=['','',''];ans[i][j]=s.value};
+   c.append(l,s);
+  });
+ }else if(q.o){
+  q.o.forEach(x=>{
+   let b=document.createElement('button');
+   b.className='option'+((Array.isArray(v)?v.includes(x):v===x)?' chosen':'');
+   b.textContent=x;b.setAttribute('aria-pressed',b.classList.contains('chosen'));
+   b.onclick=()=>{
+    if(Array.isArray(q.a)){let a=ans[i]||[];ans[i]=a.includes(x)?a.filter(y=>y!==x):[...a,x]}
+    else ans[i]=x;
+    render();
+   };
+   c.append(b);
+  });
+ }else{
+  let inp=document.createElement('input');inp.placeholder='پاسخت را بنویس';inp.value=v||'';
+  inp.oninput=()=>ans[i]=inp.value;c.append(inp);
+ }
+}
+function back(){if(i>0){i--;render()}}
+function next(){
+ let v=ans[i],q=Q[i];
+ if(!v||(typeof v==='string'&&!v.trim())||(Array.isArray(v)&&(q.pairs?v.filter(Boolean).length!==q.a.length:v.length===0))){
+  document.getElementById('err').textContent='اول پاسخ این پرسش را کامل کن.';return;
+ }
+ if(i<Q.length-1){i++;render()}else result();
+}
+const norm=s=>String(s).trim().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u065f\u200c\s]/g,'');
+function mark(q,v){
+ if(q.pairs)return q.a.every((x,j)=>x===v[j]);
+ if(Array.isArray(q.a))return q.a.length===v.length&&q.a.every(x=>v.includes(x));
+ return norm(q.a)===norm(v);
+}
+function result(){
+ let marks=Q.map((q,j)=>mark(q,ans[j])),n=marks.filter(Boolean).length,sec=Math.floor((Date.now()-start)/1000);
+ S.innerHTML=`
+ <div class="center">
+ <span class="tag">کارنامهٔ یادگیری</span>
+ <h1>${n>=12?'🌟 آفرین!':'🌱 به تلاش ادامه بده!'}</h1>
+ <p>${esc(first+' '+last)}</p>
+ <div class="score">${fa(Math.round(n*20/Q.length*100)/100)} از ۲۰</div>
+ <div class="stats">
+ <div>درست<br><b>${fa(n)}</b></div>
+ <div>نادرست<br><b>${fa(Q.length-n)}</b></div>
+ <div>زمان<br><b>${fa(Math.floor(sec/60))}:${fa(sec%60).padStart(2,'۰')}</b></div>
+ </div>
+ <p style="margin-top:16px">${n===Q.length?'همهٔ پرسش‌ها را درست پاسخ دادی!':n>=12?'خیلی خوب بود؛ پاسخ‌ها را مرور کن.':'با مرور درس و تمرین دوباره بهتر می‌شوی.'}</p>
+ </div>
+ <h2>مرور پاسخ‌ها</h2>
+ ${Q.map((q,j)=>`<div class="review ${marks[j]?'':'wrong'}">
+ <b>${marks[j]?'✓':'✗'} ${fa(j+1)}. ${q.q}</b>
+ <small>پاسخ تو: ${esc(Array.isArray(ans[j])?ans[j].join('، '):ans[j])}</small>
+ <small>پاسخ درست: ${esc(q.pairs?q.pairs.map(p=>p.join(' ← ')).join('؛ '):Array.isArray(q.a)?q.a.join('، '):q.a)}</small>
+ </div>`).join('')}
+ <div class="nav">
+ <button class="quiet" onclick="window.print()">چاپ / ذخیره کارنامه</button>
+ <button onclick="welcome()">آزمون دوباره</button>
+ </div>`;
+ window.scrollTo(0,0);
+}
+welcome();
+</script>
+
+</body>
+</html>

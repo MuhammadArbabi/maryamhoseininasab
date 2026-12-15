@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آزمونک علوم: درس ششم، ورزش و نیرو</title>
+
+<style>
+:root{--card:#ffffff;--text:#3a1a14;--muted:#80635a;--accent:#c2410c;--ok:#22a559;--bad:#e5484d;--chip:#fff0e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#3a1d17;--text:#fff1ea;--muted:#e6c0b2;--chip:#55291f}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-weight:700;min-height:100vh;font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--text);background:linear-gradient(135deg,#5f0f16 0%,#dc2626 55%,#fbbf24 100%);background-attachment:fixed;display:flex;justify-content:center;padding:16px;position:relative;overflow-x:hidden}
+.leaf{position:fixed;font-size:34px;opacity:.35;pointer-events:none;animation:sway 9s ease-in-out infinite}
+@keyframes sway{50%{transform:translateY(-22px) rotate(12deg)}}
+.card-wrap{width:100%;max-width:560px;margin:auto 0;align-self:flex-start}
+.card-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 6px 10px;color:#4a3f55;font-size:clamp(10px,2.8vw,14px);font-weight:800;line-height:1.6}
+.card-heading span{white-space:nowrap}
+.card{position:relative;z-index:1;background:var(--card);width:100%;max-width:560px;border-radius:26px;padding:22px 18px;box-shadow:0 18px 50px rgba(55,10,5,.45);align-self:flex-start;margin:auto 0;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+h1{font-size:24px;margin:8px 0;text-align:center;font-weight:800}
+.emoji{font-size:56px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 18px;line-height:1.9}
+input[type=text]{width:100%;font:inherit;font-size:18px;padding:14px;border-radius:16px;border:2px solid var(--accent);background:var(--chip);color:var(--text);text-align:center;outline:none}
+.blank{display:inline-block;min-width:90px;padding:0 8px;border-bottom:4px dotted var(--accent);color:var(--accent);text-align:center;font-weight:800}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:18px;border:0;border-radius:16px;padding:14px;margin-top:14px;color:#fff;background:linear-gradient(90deg,#c2410c,#dc2626);cursor:pointer;box-shadow:0 6px 16px rgba(194,65,12,.4)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:var(--chip)!important;color:var(--text)!important;box-shadow:none!important;margin-top:8px!important}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
+.bar{height:10px;background:var(--chip);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fbbf24,#c2410c);transition:width .4s}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:20px;background:var(--chip);color:var(--accent);margin-bottom:10px}
+.q{font-size:19px;font-weight:700;line-height:2;margin:0 0 10px}
+.opt{display:block;width:100%;font:inherit;font-size:16px;text-align:right;padding:12px 14px;margin-top:9px;border-radius:16px;border:2px solid transparent;background:var(--chip);color:var(--text);cursor:pointer;transition:.15s}
+.opt.sel{border-color:var(--accent)}
+.opt.ok{background:var(--ok);color:#fff}.opt.bad{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards .opt{text-align:center;font-size:17px;font-weight:700;padding:22px 8px;margin:0}
+.mt{display:block;width:100%;font:inherit;font-weight:700;padding:11px 14px;margin-top:8px;border-radius:14px;border:3px solid transparent;background:var(--chip);color:var(--text);cursor:pointer;text-align:right}
+.mt.cur{border-color:var(--accent)}
+.m0{background:#ffd166!important;color:#3a2a00!important}.m1{background:#8ecae6!important;color:#02263a!important}.m2{background:#d7bde2!important;color:#2d1038!important}.m3{background:#a7e8bd!important;color:#08301a!important}
+.sep{text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
+.cr{display:flex;align-items:center;gap:8px;margin-top:9px;padding:8px 10px;border-radius:14px;background:var(--chip)}
+.cr span{flex:1;font-size:15px;line-height:1.7}
+.cb{font:inherit;font-size:14px;font-weight:700;border:2px solid transparent;border-radius:12px;padding:7px 10px;background:var(--card);color:var(--text);cursor:pointer}
+.cb.sel{border-color:var(--accent);background:var(--accent);color:#fff}
+.cr.ok{outline:3px solid var(--ok)}.cr.bad{outline:3px solid var(--bad)}
+.fb{margin-top:12px;font-weight:700;text-align:center;line-height:1.9}
+.score{font-size:34px;font-weight:800;text-align:center;color:var(--accent);margin:0}
+.level{text-align:center;font-size:18px;font-weight:800;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.g{border-radius:12px;padding:7px 0;text-align:center;font-weight:700;font-size:14px;color:#fff}
+.g.r{background:var(--ok)}.g.w{background:var(--bad)}
+.cnt{text-align:center;color:var(--muted);font-size:14px}
+.row{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;margin-top:8px;background:var(--chip);font-size:15px;line-height:1.8}
+.row b{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;text-align:center;line-height:26px;background:var(--bad)}
+.row small{display:block;color:var(--muted)}
+.note{margin-top:10px;padding:8px;font-size:14px;border-radius:14px;border:2px dashed var(--accent);text-align:center;font-weight:700;line-height:1.9}
+.hide{display:none}
+#mu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;font-size:22px;background:rgba(255,255,255,.85);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+
+/* pastel */
+:root,:root:not([data-theme="light"]){--card:#fffdfb;--text:#4a3f55;--muted:#857893;--accent:#8a6bbe;--chip:#f3eefb;--ok:#2f8f5b;--bad:#c2546a}
+body{background:linear-gradient(135deg,#ffd6e0 0%,#e2d5f8 50%,#cdeee3 100%);background-attachment:fixed}
+.card{box-shadow:0 14px 40px rgba(120,95,160,.22)}
+.btn{background:linear-gradient(90deg,#cdb7f6,#ffc2d4);color:#3d2f52;box-shadow:0 6px 14px rgba(150,120,200,.28)}
+.bar i{background:linear-gradient(90deg,#b5e5cf,#cdb7f6)}
+.opt:nth-child(4n+1){background:#ffe4ec}.opt:nth-child(4n+2){background:#e4f0ff}.opt:nth-child(4n+3){background:#e5f6ea}.opt:nth-child(4n){background:#fff3d6}
+.opt.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.opt.ok{background:#bfead0;color:#17492f}.opt.bad{background:#ffc7cf;color:#6e1f30}
+.cb.sel{background:#d9c8fa;border-color:var(--accent);color:#33234f}
+.g{color:#3d2f52}.g.r{background:#bfead0}.g.w{background:#ffc7cf}
+.row b{background:#ffc7cf;color:#6e1f30}
+</style>
+
+		<style>@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-Regular.ttf");font-weight:400 600}@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-Bold.ttf");font-weight:700 900}</style><style id="mobile-fix">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img,svg{max-width:100%}
+input,select,textarea{font-size:16px!important}
+button{min-height:44px}
+@media(max-width:600px){body{overflow-wrap:anywhere}}
+
+body{padding:max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
+#mu{position:fixed!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:12px;width:48px;height:48px;z-index:20}
+.card-wrap{padding-bottom:64px}
+.opt,.mt,.cb,.btn{min-height:48px}
+@media(max-width:600px){
+.card-heading{flex-wrap:wrap;justify-content:center;text-align:center;font-size:12px;gap:2px 10px}
+.card-heading span{white-space:normal}
+.card{padding:18px 14px;border-radius:22px}
+.q{font-size:17px;line-height:1.9}
+h1{font-size:21px}
+.cards{gap:8px}.cards .opt{font-size:15px;padding:16px 6px}
+.cr{flex-wrap:wrap}.cr span{flex:1 1 100%}.cr .cb{flex:1}
+.grid{grid-template-columns:repeat(5,1fr);gap:5px}
+.leaf{font-size:26px}
+}
+@media(max-width:340px){.cards{grid-template-columns:1fr}}
+</style>
+</head>  
+<body>
+<div class="leaf" style="top:8%;right:8%">⚽</div><div class="leaf" style="top:45%;left:4%;animation-delay:2s">🏀</div><div class="leaf" style="bottom:8%;right:15%;animation-delay:4s">🎾</div>
+<button id="mu" title="موسیقی">🔊</button>
+<div class="card-wrap"><div class="card-heading"><span>آموزگار: مریم حسینی نسب</span><span>مدرسه مداد | کلاس نرگس</span></div>
+<div class="card" id="app"></div>
+<script>
+const Q=[
+{t:'fill',q:'مقدار نیرو با وسیله‌ای به نام ........ اندازه‌گیری می‌شود.',o:['ترازو','نیروسنج','دماسنج','خط‌کش'],a:1},
+{t:'fill',q:'برای ایجاد نیرو، حداقل به ........ جسم نیاز داریم.',o:['یک','دو','سه','چهار'],a:1},
+{t:'multi',q:'نیرو چه کارهایی می‌تواند انجام دهد؟ (چند گزینه را انتخاب کن)',o:[{t:'جسم ساکن را به حرکت درآورد',c:1},{t:'جسم در حال حرکت را متوقف کند',c:1},{t:'شکل جسم را تغییر دهد',c:1},{t:'جهت حرکت جسم را تغییر دهد',c:1},{t:'بدون وجود جسم دوم ایجاد شود',c:0}]},
+{t:'multi',q:'دو ویژگی هر نیرو کدام‌اند؟ (دو گزینه را انتخاب کن)',o:[{t:'جهت دارد',c:1},{t:'اندازه دارد',c:1},{t:'رنگ دارد',c:0},{t:'بو دارد',c:0},{t:'مزه دارد',c:0}]},
+{t:'match',q:'هر مورد را به توضیحش وصل کن. (اول مورد بالا را بزن، بعد توضیح پایین را)',p:[['نیرو','حاصل اثر متقابل دو جسم بر هم'],['نیروسنج','وسیله‌ی اندازه‌گیری مقدار نیرو'],['نیروی تماسی','برای اثر کردن باید با جسم تماس داشته باشد'],['نیروی خالص','نیرویی که جسم را به حرکت درمی‌آورد']]},
+{t:'match',q:'هر کار را به نتیجه‌اش وصل کن. (اول کار را بزن، بعد نتیجه را)',p:[['فشار دادن خمیر بازی','شکل جسم تغییر می‌کند'],['گرفتن توپ توسط دروازه‌بان','جسم متحرک متوقف می‌شود'],['شوت کردن توپ ساکن','جسم ساکن به حرکت درمی‌آید'],['ضربه‌ی راکت به توپ در حال آمدن','جهت حرکت برعکس می‌شود']]},
+{t:'cls',q:'هر کار «هل دادن» است یا «کشیدن»؟',cats:['هل دادن 👐','کشیدن 🪢'],it:[['باز کردن کشوی میز',1],['جلو بردن چرخ خرید از پشت آن',0],['طناب‌کشی',1],['فشار دادن دکمه‌ی زنگ',0],['بالا آوردن سطل آب با طناب',1],['بستن در با فشار دست از پشت',0]]},
+{t:'cls',q:'هر جمله درست است یا نادرست؟',cats:['درست ✔️','نادرست ✖️'],it:[['یک جسم به تنهایی می‌تواند نیرو وارد کند.',1],['هر وقت جسم حرکتش تغییر کند، به آن نیرو وارد شده است.',0],['هل دادن، وارد کردن نیرو است.',0],['با وارد شدن نیرو، جسم حتماً حرکت می‌کند.',1]]},
+{t:'cards',q:'دو نفر جعبه‌ای را با نیروی مساوی و در دو جهت مخالف هل می‌دهند. چه می‌شود؟',o:['جعبه حرکت نمی‌کند','جعبه به راست می‌رود','جعبه به چپ می‌رود','جعبه تندتر حرکت می‌کند'],a:0},
+{t:'cards',q:'در طناب‌کشی، گروه سمت راست محکم‌تر از گروه سمت چپ می‌کشد. طناب به کدام سو می‌رود؟',o:['به سمت راست','به سمت چپ','هیچ حرکتی نمی‌کند','به سمت بالا'],a:0},
+{t:'fill',q:'اگر کش را بیش از اندازه بکشیم، پاره می‌شود؛ چون نیروی دست ما از نیروی کش ........ است.',o:['کمتر','بیشتر','خیلی کمتر','برابر'],a:1},
+{t:'cards',q:'وقتی دیوار را با دستت هل می‌دهی، نیرو حاصل اثر متقابل کدام دو جسم است؟',o:['دست و دیوار','دست و هوا','دیوار و سقف','چشم و دیوار'],a:0},
+{t:'multi',q:'در کدام موارد نیرو وارد می‌کنیم؟ (چند گزینه را انتخاب کن)',o:[{t:'ضربه زدن به توپ',c:1},{t:'کشیدن دستگیره‌ی در',c:1},{t:'هل دادن گاری',c:1},{t:'نگاه کردن به توپ',c:0},{t:'فکر کردن به بازی',c:0}]},
+{t:'match',q:'هر وضعیت را به نتیجه‌اش وصل کن. (جعبه ساکن است)',p:[['دو نیروی مساوی در دو جهت مخالف','جعبه حرکت نمی‌کند'],['نیروی سمت راست بیشتر است','جعبه به راست می‌رود'],['نیروی سمت چپ بیشتر است','جعبه به چپ می‌رود']]},
+{t:'cards',q:'علی به‌تنهایی نمی‌تواند میز سنگینی را جابه‌جا کند. دوستش هم از همان طرف هل می‌دهد. چه می‌شود؟',o:['نیرو بیشتر می‌شود و میز راحت‌تر حرکت می‌کند','دو نیرو یکدیگر را خنثی می‌کنند','نیرو کمتر می‌شود','میز به طرف آن‌ها برمی‌گردد'],a:0}
+];
+const T={fill:'🧩 جای خالی',multi:'☑️ چندجوابی',match:'🔗 وصل‌کردنی',cls:'🗂️ دسته‌بندی',cards:'🃏 کارتی'};
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const app=document.getElementById('app');
+let name='',i=0,res=[];
+const $=id=>document.getElementById(id);
+
+function start(){
+  name='';i=0;res=[];
+  app.innerHTML=`<div class="emoji">⚽💪</div><h1>آزمونک علوم</h1>
+  <p class="sub">درس ششم: ورزش و نیرو (۱)</p>
+  <input type="text" id="nm" placeholder="اسم خودت را بنویس" maxlength="30" autocomplete="off">
+  <button class="btn" id="go" disabled>شروع بازی 🚀</button>`;
+  $('nm').oninput=()=>$('go').disabled=!$('nm').value.trim();
+  $('go').onclick=()=>{name=$('nm').value.trim();startMusic();show()};
+}
+
+function show(){
+  const q=Q[i];
+  app.innerHTML=`<div class="top"><span>سؤال ${fa(i+1)} از ${fa(Q.length)}</span><span>⭐ امتیاز: ${fa(res.filter(r=>r.ok).length)}</span></div>
+  <div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+  <span class="tag">${T[q.t]}</span><p class="q">${q.q}</p><div id="body"></div><div class="fb" id="fb"></div>
+  <button class="btn" id="ck" disabled>بررسی ✅</button><button class="btn hide" id="nx">${i===Q.length-1?'دیدن کارنامه 🏆':'سؤال بعدی ➡️'}</button>`;
+  R[q.t](q);
+}
+
+function done(ok,given,correct){
+  const q=Q[i];
+  $('fb').innerHTML=ok?'<span style="color:var(--ok)">آفرین! درست بود 🎉</span>':'<span style="color:var(--bad)">اشتباه بود 😅</span><br><small style="color:var(--muted)">پاسخ درست: '+correct+'</small>';
+  res.push({q:q.q.replace('........','…').replace(/\s*\([^)]*\)\s*$/,''),ok,given,correct});
+  $('ck').classList.add('hide');
+  const nx=$('nx');nx.classList.remove('hide');
+  nx.onclick=()=>{i++;i<Q.length?show():finish()};
+}
+
+const R={
+fill(q){
+  const o=shuffle(q.o.map((t,k)=>({t,c:k===q.a}))),ck=$('ck');
+  let sel=null;
+  const p=document.querySelector('.q');
+  p.innerHTML=q.q.replace('........','<span class="blank">........</span>');
+  $('body').innerHTML='<div class="cards">'+o.map((x,k)=>`<button class="opt" data-k="${k}">${x.t}</button>`).join('')+'</div>';
+  const bs=[...document.querySelectorAll('#body .opt')],bl=p.querySelector('.blank');
+  bs.forEach(b=>b.onclick=()=>{sel=+b.dataset.k;bs.forEach(y=>y.classList.toggle('sel',y===b));bl.textContent=o[sel].t;ck.disabled=false});
+  ck.onclick=()=>{
+    bs.forEach((y,k)=>{y.disabled=true;y.classList.remove('sel');if(o[k].c)y.classList.add('ok');else if(k===sel)y.classList.add('bad')});
+    done(o[sel].c,o[sel].t,q.o[q.a]);
+  };
+},
+multi(q){
+  const o=shuffle(q.o.map(x=>({...x}))),sel=new Set();
+  $('body').innerHTML=o.map((x,k)=>`<button class="opt" data-k="${k}">${x.t}</button>`).join('');
+  const bs=[...document.querySelectorAll('#body .opt')],ck=$('ck');
+  bs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('sel');ck.disabled=!sel.size});
+  ck.onclick=()=>{
+    const ok=o.every((x,k)=>sel.has(k)===!!x.c);
+    bs.forEach((b,k)=>{b.disabled=true;b.classList.remove('sel');if(o[k].c)b.classList.add('ok');else if(sel.has(k))b.classList.add('bad')});
+    done(ok,o.filter((x,k)=>sel.has(k)).map(x=>x.t).join('، '),o.filter(x=>x.c).map(x=>x.t).join('، '));
+  };
+},
+match(q){
+  const n=q.p.length,rights=shuffle([...Array(n).keys()]);
+  let map={},cur=null;
+  const ck=$('ck');
+  const draw=()=>{
+    const used={};Object.keys(map).forEach(l=>used[map[l]]=l);
+    $('body').innerHTML=q.p.map((p,l)=>`<button class="mt ${map[l]!==undefined?'m'+l:''} ${cur===l?'cur':''}" data-l="${l}">${p[0]}</button>`).join('')
+    +'<div class="sep">⬇️ توضیح‌ها ⬇️</div>'
+    +rights.map(r=>`<button class="mt ${used[r]!==undefined?'m'+used[r]:''}" data-r="${r}">${q.p[r][1]}</button>`).join('');
+    document.querySelectorAll('#body [data-l]').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;delete map[l];cur=l;draw()});
+    document.querySelectorAll('#body [data-r]').forEach(b=>b.onclick=()=>{
+      if(cur===null)return;const r=+b.dataset.r;
+      Object.keys(map).forEach(l=>{if(map[l]===r)delete map[l]});
+      map[cur]=r;cur=null;draw();
+    });
+    ck.disabled=Object.keys(map).length!==n;
+  };
+  draw();
+  ck.onclick=()=>{
+    const ok=q.p.every((p,l)=>map[l]===l);
+    document.querySelectorAll('#body .mt').forEach(b=>b.disabled=true);
+    done(ok,q.p.map((p,l)=>p[0]+' ← '+q.p[map[l]][1]).join(' | '),q.p.map(p=>p[0]+' ← '+p[1]).join(' | '));
+  };
+},
+cls(q){
+  const it=shuffle(q.it.map(x=>x.slice())),as={},ck=$('ck');
+  $('body').innerHTML=it.map((x,k)=>`<div class="cr" id="cr${k}"><span>${x[0]}</span>${q.cats.map((c,j)=>`<button class="cb" data-k="${k}" data-c="${j}">${c}</button>`).join('')}</div>`).join('');
+  const bs=[...document.querySelectorAll('#body .cb')];
+  bs.forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k,c=+b.dataset.c;as[k]=c;
+    bs.filter(x=>+x.dataset.k===k).forEach(x=>x.classList.toggle('sel',+x.dataset.c===c));
+    ck.disabled=Object.keys(as).length!==it.length;
+  });
+  ck.onclick=()=>{
+    let ok=true;const wrong=[];
+    it.forEach((x,k)=>{const r=as[k]===x[1];if(!r){ok=false;wrong.push(x[0])}$('cr'+k).classList.add(r?'ok':'bad')});
+    bs.forEach(b=>b.disabled=true);
+    done(ok,wrong.length?'اشتباه: '+wrong.join('، '):'',q.cats.map((c,j)=>c+': '+it.filter(x=>x[1]===j).map(x=>x[0]).join('، ')).join(' | '));
+  };
+},
+cards(q){
+  const o=shuffle(q.o.map((t,k)=>({t,c:k===q.a})));
+  $('ck').classList.add('hide');
+  $('body').innerHTML='<div class="cards">'+o.map((x,k)=>`<button class="opt" data-k="${k}">${x.t}</button>`).join('')+'</div>';
+  const bs=[...document.querySelectorAll('#body .opt')];
+  bs.forEach(b=>b.onclick=()=>{
+    const x=o[+b.dataset.k];
+    bs.forEach((y,k)=>{y.disabled=true;if(o[k].c)y.classList.add('ok')});
+    if(!x.c)b.classList.add('bad');
+    done(x.c,x.t,q.o[q.a]);
+  });
+}
+};
+
+function finish(){
+  const n=res.filter(r=>r.ok).length,p=Math.round(n/Q.length*100);
+  let lv,em;
+  if(p>=90){lv='عالی 🌟';em='🏆'}else if(p>=75){lv='خیلی خوب 👏';em='🥇'}else if(p>=55){lv='خوب 🙂';em='🥈'}else{lv='نیاز به تلاش بیشتر 💪';em='📚'}
+  const wrong=res.map((r,k)=>({r,k})).filter(x=>!x.r.ok);
+  app.innerHTML=`<div class="emoji" style="font-size:40px">${em}</div><h1 style="font-size:20px;margin:2px 0">کارنامه‌ی ${esc(name)}</h1>
+  <p class="score">${fa(n)} از ${fa(Q.length)}</p>
+  <div class="level">${fa(p)}٪ — ${lv}</div>
+  <div class="grid">${res.map((r,k)=>`<div class="g ${r.ok?'r':'w'}">${fa(k+1)} ${r.ok?'✓':'✗'}</div>`).join('')}</div>
+  <div class="cnt">✅ درست: ${fa(n)} &nbsp;|&nbsp; ❌ نادرست: ${fa(Q.length-n)}</div>
+  <div class="note">📸 از این صفحه اسکرین‌شات بگیر و برای معلمت بفرست.</div>
+  ${wrong.length?'<button class="btn ghost" id="rv">🔍 مرور پاسخ‌های اشتباه</button>':''}
+  <button class="btn ghost" id="again">🔄 بازی دوباره</button>`;
+  $('again').onclick=start;
+  if($('rv'))$('rv').onclick=()=>{
+    app.innerHTML=`<h1 style="font-size:20px">مرور پاسخ‌های اشتباه</h1>`+wrong.map(x=>`<div class="row"><b>✗</b><div>${fa(x.k+1)}) ${x.r.q}<small>پاسخ تو: ${x.r.given||'—'}</small><small>پاسخ درست: ${x.r.correct}</small></div></div>`).join('')+`<button class="btn" id="bk">⬅️ بازگشت به کارنامه</button>`;
+    $('bk').onclick=finish;
+  };
+}
+
+let ac,master,on=true,idx=3;
+function note(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.05);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+0.1)}
+function startMusic(){
+  if(ac)return;
+  try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  master=ac.createGain();master.gain.value=1;master.connect(ac.destination);
+  const sc=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
+  let n=0;
+  setInterval(()=>{
+    if(!on)return;const t=ac.currentTime;
+    idx=Math.max(0,Math.min(sc.length-1,idx+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));
+    if(Math.random()<0.8)note(sc[idx],t,1.4,0.05,'triangle');
+    if(n%8===0)note(130.81,t,5,0.04,'sine');
+    n++;
+  },650);
+}
+$('mu').onclick=function(){
+  if(!ac){on=true;startMusic();this.textContent='🔊';return}
+  on=!on;master.gain.value=on?1:0;this.textContent=on?'🔊':'🔇';
+};
+start();
+</script>
+
+		</body>
+</html>

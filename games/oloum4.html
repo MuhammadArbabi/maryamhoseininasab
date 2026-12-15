@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جام قهرمانان علوم ششم</title>
+<style>
+/* ===== BASE ===== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Vazirmatn","Vazir","IRANSans","Samim","Sahel","B Nazanin","Tahoma","Segoe UI",sans-serif;direction:rtl;text-align:right;font-weight:700;color:#2b2d5c;background:#bfe6ff}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.screen.active{display:flex}
+.deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;font-size:34px}
+.deco span{position:absolute;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.btn{padding:14px 28px;border-radius:40px;font-size:20px;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .1s;margin:6px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.go{background:#ffd84d}.alt{background:#c8b6ff}.mint{background:#9ee8c4}
+/* ===== WELCOME ===== */
+#welcome{background:linear-gradient(#8fd3ff,#d6f3ff 55%,#8fe3a8 55%,#66cf8a)}
+#welcome h1{font-size:clamp(30px,7vw,56px);margin:6px 0;text-align:center;text-shadow:3px 3px 0 #fff;color:#5b3fd1}
+#welcome p{font-size:clamp(18px,3.6vw,26px);margin:4px 0 14px;text-align:center}
+.mascot{width:90px;height:90px;border-radius:50%;background:#ffcf6b;position:relative;margin:6px auto;box-shadow:inset -8px -8px 0 rgba(0,0,0,.08);animation:float 2.4s infinite}
+.mascot:before,.mascot:after{content:"";position:absolute;top:34px;width:12px;height:16px;border-radius:50%;background:#2b2d5c}
+.mascot:before{right:24px}.mascot:after{left:24px}
+.mascot i{position:absolute;left:30px;right:30px;bottom:18px;height:16px;border-radius:0 0 30px 30px;border:4px solid #2b2d5c;border-top:0}
+.mascot b{position:absolute;top:-12px;left:18px;right:18px;height:24px;background:#ff7aa8;border-radius:30px 30px 4px 4px}
+.bigemoji{font-size:clamp(40px,9vw,70px);text-align:center;letter-spacing:6px}
+/* ===== MODAL ===== */
+#modal{position:fixed;inset:0;background:rgba(30,20,80,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+#modal.show{display:flex}
+.mbox{background:#fff;border-radius:26px;padding:18px 20px;max-width:560px;max-height:92vh;overflow:auto;border:6px solid #c8b6ff;line-height:1.9;font-size:17px}
+.mbox h2{margin:0 0 6px;text-align:center;color:#5b3fd1}
+.mbox b{color:#e0529c}
+/* ===== GAME ===== */
+#game{padding:0;justify-content:flex-start;align-items:stretch;transition:background .6s}
+#game.s1{background:linear-gradient(#7fd0ff,#dff4ff 40%,#8fe3a8 40%)}
+#game.s2{background:linear-gradient(#ffb36b,#ff9ec4 40%,#8fd9a0 40%)}
+#game.s3{background:linear-gradient(#3a2f7a,#6a4fc0 40%,#4fb888 40%)}
+#game.s4{background:radial-gradient(circle at 20% 15%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 70% 25%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 45% 8%,#ffe9a8 0 2px,transparent 3px),linear-gradient(#10123f,#2b2b7e 42%,#2f9a73 42%)}
+#hud{position:relative;z-index:3;display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(255,255,255,.88);border-bottom:4px solid #c8b6ff;flex-wrap:wrap;justify-content:center;font-size:clamp(12px,2.8vw,16px)}
+.chip{background:#fff;border-radius:16px;padding:3px 10px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap}
+#ring{position:relative;width:62px;height:62px}
+#ring svg{width:62px;height:62px;transform:rotate(-90deg)}
+#ring circle{fill:#fff;stroke-width:7}
+#ringbg{stroke:#e5e0ff}
+#ringfg{stroke:#35c76f;stroke-linecap:round;transition:stroke .4s}
+#ring.mid #ringfg{stroke:#ffc933}#ring.low #ringfg{stroke:#ff5f6d}
+#ring.warn{animation:pulse 1s infinite}
+#ringtxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:17px}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#pitch{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 10px 0;min-height:0}
+#intro{font-size:clamp(16px,3.4vw,22px);margin:2px 0 6px;text-shadow:0 2px 0 #fff;text-align:center}
+#game.s3 #intro,#game.s4 #intro{color:#fff;text-shadow:0 2px 0 #2b2d5c}
+#qcard{background:#fff;border:5px solid #ffd84d;border-radius:24px;padding:12px 18px;width:min(760px,100%);font-size:clamp(17px,3.6vw,26px);line-height:1.8;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+#goal{position:relative;width:min(760px,100%);margin-top:10px;padding:12px;border:8px solid #fff;border-bottom:0;border-radius:14px 14px 0 0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(255,255,255,.28) 0 2px,transparent 2px 14px),rgba(40,60,120,.38);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#goal.shake{animation:net .6s}
+@keyframes net{20%{transform:scale(1.03,.97)}40%{transform:scale(.98,1.03)}60%{transform:scale(1.02)}}
+.opt{position:relative;min-height:64px;padding:8px 10px;border-radius:18px;font-size:clamp(14px,3.2vw,20px);line-height:1.6;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,opacity .3s}
+.opt:nth-child(1){background:#9fe0ff}.opt:nth-child(2){background:#ffe27a}.opt:nth-child(3){background:#ffb3d1}.opt:nth-child(4){background:#a8f0c6}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.opt.dead{opacity:.35}.opt.right{outline:5px solid #35c76f;animation:pop .6s}.opt.shk{animation:shk .45s}
+@keyframes pop{50%{transform:scale(1.1)}}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.keeper{position:absolute;font-size:44px;z-index:4;left:50%;top:-30px;transition:all .35s;pointer-events:none}
+#fb{min-height:56px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;width:min(760px,100%)}
+#msg{font-size:clamp(15px,3.2vw,20px);background:#fff;border-radius:18px;padding:6px 14px;display:none;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+#act{display:none;padding:9px 22px;font-size:18px}
+#grass{position:relative;height:80px;width:100%;flex:none}
+#ball{position:absolute;bottom:8px;left:calc(50% - 26px);font-size:52px;z-index:6;line-height:1;pointer-events:none}
+#shout{position:fixed;left:0;right:0;top:36%;text-align:center;font-size:clamp(40px,12vw,90px);font-weight:900;color:#fff;text-shadow:0 5px 0 #e0529c,0 0 20px #ffd84d;z-index:20;pointer-events:none;display:none}
+#shout.show{display:block;animation:shout 1.1s}
+@keyframes shout{0%{transform:scale(.3);opacity:0}30%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:0}}
+.fx{position:fixed;z-index:25;pointer-events:none;font-size:28px;animation:fly 1.2s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(1.4);opacity:0}}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:24;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
+#mute{position:fixed;left:8px;bottom:8px;z-index:40;width:48px;height:48px;border-radius:50%;background:#fff;font-size:24px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+/* ===== RESULT SCREENS ===== */
+.panel{background:rgba(255,255,255,.94);border:6px solid #ffd84d;border-radius:30px;padding:18px 22px;text-align:center;max-width:520px;width:100%;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.panel h2{margin:0 0 6px;font-size:clamp(22px,5vw,32px);color:#5b3fd1}
+.medal{font-size:84px;animation:pop 1s infinite}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;font-size:17px}
+.grid div{background:#f1ecff;border-radius:14px;padding:6px}
+.newrec{font-size:26px;color:#e0529c;animation:pulse 1s infinite;display:none}
+#final,#stageRes{background:linear-gradient(#ffe6a3,#ffb3d1)}
+#final .cup{font-size:90px}
+@media (max-width:480px){#hud{gap:4px;padding:5px}.chip{padding:2px 7px}#ring,#ring svg{width:52px;height:52px}#goal{gap:7px;padding:8px}.opt{min-height:56px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+<style>@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-Regular.ttf");font-weight:400 600}@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-Bold.ttf");font-weight:700 900}</style><style id="mobile-fix">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img,svg{max-width:100%}
+input,select,textarea{font-size:16px!important}
+button{min-height:44px}
+@media(max-width:600px){body{overflow-wrap:anywhere}}
+
+html,body{height:100%;height:100dvh}
+.screen{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));-webkit-overflow-scrolling:touch}
+#game{padding:0}
+#game.active,#game.screen.active{overflow-y:auto}
+#hud{position:sticky;top:0}
+#mute{bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:44px;height:44px;font-size:20px;opacity:.9}
+#pitch{padding-bottom:8px}
+.opt{min-height:56px}
+@media(max-width:600px){
+#welcome h1{font-size:30px}
+.btn{padding:12px 22px;font-size:18px}
+#hud{gap:4px;padding:4px 6px;font-size:12px}
+.chip{padding:2px 7px;border-radius:12px}
+#hBest,#hLeft{font-size:12px}
+#qcard{font-size:17px;padding:10px 12px;border-width:4px}
+#intro{font-size:15px}
+#goal{grid-template-columns:1fr;gap:7px;padding:8px;border-width:6px}
+.opt{font-size:15px;min-height:52px;padding:8px}
+#grass{height:64px}
+#ball{font-size:44px}
+#fb{min-height:48px;padding:0 4px}
+.panel{padding:14px;border-width:5px}
+.mbox{font-size:15px;padding:14px}
+.medal{font-size:64px}
+.grid{font-size:14px}
+}
+@media(max-height:480px) and (orientation:landscape){#goal{grid-template-columns:1fr 1fr}#grass{height:50px}}
+</style>
+</head>
+<body>
+
+<!-- ===== WELCOME ===== -->
+<section id="welcome" class="screen active">
+  <div class="deco"><span style="top:6%;right:8%">☁️</span><span style="top:12%;left:10%">☁️</span><span style="top:30%;right:20%">🚩</span><span style="top:28%;left:22%">⭐</span><span style="bottom:8%;right:6%">🥅</span><span style="bottom:10%;left:6%">📣</span></div>
+  <div class="bigemoji">🏆⚽🥅</div>
+  <div class="mascot"><b></b><i></i></div>
+  <h1>🏆 جام قهرمانان علوم ششم</h1>
+  <br>
+  <p>فکر کن، انتخاب کن، گل بزن! ⚽</p>
+  <div><button class="btn go" id="startBtn">▶ شروع بازی</button><button class="btn alt" id="helpBtn">❓ راهنمای بازی</button></div>
+  <h3><center>نام آموزگار: مریم حسینی نسب<br>مدرسه مداد | کلاس نرگس</center></h3>
+</section>
+
+<!-- ===== HELP MODAL ===== -->
+<div id="modal"><div class="mbox">
+  <h2>📖 راهنمای بازی</h2>
+  <div><b>🎯 هدف بازی:</b> مرور و تقویت مطالب درس ۴ علوم ششم.</div>
+  <div><b>⚽ روش بازی:</b> هر سؤال را بخوان و بهترین گزینه را انتخاب کن تا توپ را به سمت پاسخ درست شوت کنی.</div>
+  <div><b>⭐ امتیاز:</b> پاسخ درست در تلاش اول ۱۰۰ امتیاز و در تلاش دوم ۵۰ امتیاز دارد.</div>
+  <div><b>💪 پاسخ اشتباه:</b> پیام آموزشی می‌بینی و یک فرصت دیگر داری.</div>
+  <div><b>⏱ زمان:</b> برای هر مرحله ۱۲۰ ثانیه زمان داری.</div>
+  <div><b>🏟 مراحل:</b> ۴ مرحله (آسان، متوسط، دشوار، دشوارتر) و در مجموع ۱۰ سؤال.</div>
+  <div style="text-align:center"><button class="btn go" id="closeHelp">شروع مسابقه ⚽</button></div>
+</div></div>
+
+<!-- ===== GAME ===== -->
+<section id="game" class="screen s1">
+  <div id="hud">
+    <div id="ring"><svg viewBox="0 0 62 62"><circle id="ringbg" cx="31" cy="31" r="26"/><circle id="ringfg" cx="31" cy="31" r="26" stroke-dasharray="163.4" stroke-dashoffset="0"/></svg><div id="ringtxt">۱۲۰</div></div>
+    <div class="chip">🏆 امتیاز: <span id="hScore">۰</span></div>
+    <div class="chip">🎯 <span id="hStage"></span></div>
+    <div class="chip">📚 <span id="hLevel"></span></div>
+    <div class="chip">✅ <span id="hOk">۰</span></div>
+    <div class="chip">❌ <span id="hBad">۰</span></div>
+    <div class="chip">🃏 <span id="hLeft">۰</span></div>
+    <div class="chip">⭐ رکورد: <span id="hBest">۰</span></div>
+  </div>
+  <div class="deco" id="gdeco"></div>
+  <div id="pitch">
+    <div id="intro">⚽ «گزینه درست را انتخاب کن و گل بزن!»</div>
+    <div id="qcard"></div>
+    <div id="goal"><div class="keeper" id="keeper">🧤</div></div>
+    <div id="fb"><div id="msg"></div><button class="btn mint" id="act"></button></div>
+    <div id="grass"><div id="ball">⚽</div></div>
+  </div>
+</section>
+<div id="shout"></div>
+
+<!-- ===== STAGE RESULT ===== -->
+<section id="stageRes" class="screen"><div class="panel">
+  <h2 id="srTitle"></h2><div class="medal" id="srMedal"></div><div id="srMsg" style="font-size:19px"></div>
+  <div class="grid"><div>امتیاز مرحله: <span id="srScore"></span></div><div>زمان باقی‌مانده: <span id="srTime"></span></div><div>✅ پاسخ صحیح: <span id="srOk"></span></div><div>❌ پاسخ غلط: <span id="srBad"></span></div><div style="grid-column:span 2">درصد موفقیت: <span id="srPct"></span></div></div>
+  <button class="btn go" id="srNext"></button>
+</div></section>
+
+<!-- ===== FINAL ===== -->
+<section id="final" class="screen"><div class="panel">
+  <div class="cup">🏆</div><h2>نتیجه نهایی تو</h2><div class="newrec" id="newRec">🎉 رکورد جدید! 🎉</div>
+  <div class="medal" id="fMedal"></div><div id="fMsg" style="font-size:19px"></div>
+  <div class="grid"><div>امتیاز کل: <span id="fScore"></span></div><div>درصد موفقیت: <span id="fPct"></span></div><div>✅ پاسخ صحیح: <span id="fOk"></span></div><div>❌ پاسخ غلط: <span id="fBad"></span></div><div style="grid-column:span 2">⭐ بهترین رکورد: <span id="fBest"></span></div></div>
+  <button class="btn go" id="againBtn">🔄 بازی دوباره</button><button class="btn alt" id="homeBtn">🏠 بازگشت به صفحه اول</button>
+</div></section>
+<button id="mute" title="صدا">🔊</button>
+
+<script>
+"use strict";
+/* ================= GAME DATA ================= */
+const STAGES=[
+  {name:"آسان",key:"easy",n:2,cls:"s1",deco:"☀️ ☁️ 🚩"},
+  {name:"متوسط",key:"medium",n:2,cls:"s2",deco:"🌇 🎈 🚩"},
+  {name:"دشوار",key:"hard",n:3,cls:"s3",deco:"🔦 ⭐ 🚩"},
+  {name:"دشوارتر",key:"harder",n:3,cls:"s4",deco:"🌙 ⭐ 🔦"}
+];
+const STAGE_TIME=120, MAX_ATTEMPTS=2, LETTERS=["الف","ب","ج","د"];
+const PRAISE=["آفرین قهرمان!","فوق‌العاده بود!","گلللل! عالی جواب دادی!","دقیق و هوشمندانه!","چه انتخاب خوبی!","توپت مستقیم رفت توی دروازه!","تو یک نابغه علوم هستی!","عالی فکر کردی!","کارت حرف نداشت!","یک پاسخ بی‌نقص!","آفرین به این دقت!","قهرمان واقعی همین‌طوری بازی می‌کند!","عالی بود، ادامه بده!","سرعت و دقتت فوق‌العاده است!","چه گل زیبایی!","شوت طلایی بود!","درست زدی توی هدف!","دمت گرم، دانشمند کوچک!","تو ستاره‌ی این مسابقه‌ای!","بی‌نظیر بود!","هوش و دقتت عالیه!","گل قشنگی بود! ⚽⭐","مثل یک حرفه‌ای شوت کردی!","همین‌طور ادامه بده!","تماشاگرها برایت کف می‌زنند!","آفرین، دقیقاً درست بود!","چه ضربه‌ی فوق‌العاده‌ای!","تو یک قهرمان علومی!","پاسخت صد در صد درست بود!","چه فکر درخشانی!","توپ را به خانه‌ی درست فرستادی!","عالی، مربی هم افتخار می‌کند!","درخشیدی!","کاپیتان تیم علوم همین است!","گل به گل جلو می‌روی!","حرف نداشتی!","ذهن باهوشی داری!","چه پاس و شوتی!","عالی، یک امتیاز طلایی!","دقتت تحسین‌برانگیز است!","هیجان‌انگیز بود!","واقعاً که قهرمانی!","یاد گرفتنت عالیه!","یک گل تماشایی!","با فکر و دقت گل زدی!","آفرین، همه‌چیز را خوب می‌دانی!","پیروزی در راه است!","تو بهترین بازیکن این زمینی!","دست‌مریزاد!","ایول، چه شوتی!","فوق‌العاده! مستقیم رفت توی دروازه! 🥅🎉"];
+const WRONG=["اشکالی ندارد، دوباره فکر کن! 💪","این یکی گل نشد، ولی فرصت بعدی مال توست!","نزدیک بود! یک بار دیگر امتحان کن.","با دقت بیشتری سؤال را بخوان.","اشتباه کردن بخشی از یادگیری است.","هنوز فرصت داری!","قهرمان‌ها هم گاهی توپ را از دست می‌دهند!","دوباره تلاش کن؛ تو می‌توانی!","عجله نکن و خوب فکر کن.","دروازه‌بان این بار شانس آورد!","نگران نباش، دوباره شوت کن!","گزینه‌ها را یک بار دیگر بررسی کن.","تو می‌توانی درستش را پیدا کنی!","کمی دقت بیشتر و گل می‌شود!","هیچ مشکلی نیست، ادامه بده!","یک نفس عمیق بکش و دوباره فکر کن.","توپ کمی کج رفت، دوباره نشانه بگیر!","تمرین قهرمان می‌سازد!","از اشتباه‌ها چیز یاد می‌گیریم!","سؤال را آرام بخوان.","شوت بعدی حتماً گل می‌شود!","مربی به تو ایمان دارد!","کمی بیشتر فکر کن، جواب نزدیک است!","تو باهوش‌تر از این حرف‌هایی!","دوباره نشانه بگیر و شوت کن!","اشکالی ندارد، بازی هنوز تمام نشده! ⭐","درس را در ذهنت مرور کن.","یک فرصت دیگر برای درخشیدن داری!","ناامید نشو، تو یک قهرمانی!","این بار دروازه‌بان مهارش کرد؛ دفعه بعد گل می‌شود!"];
+const MEDALS=[
+  {min:90,icon:"🥇",msg:"فوق‌العاده‌ای! یک قهرمان واقعی هستی! 🏆"},
+  {min:70,icon:"🥈",msg:"عالی بود! خیلی خوب پیش رفتی! ⭐"},
+  {min:50,icon:"🥉",msg:"خوب تلاش کردی؛ در مرحله بعد بهتر می‌شوی! 💪"},
+  {min:0,icon:"🎖️",msg:"تسلیم نشو! تمرین بیشتر تو را به یک قهرمان تبدیل می‌کند! 🌟"}
+];
+
+/* ================= QUESTION BANK ================= */
+const LESSON="درس ۴ علوم ششم: ساختمان درونی زمین";
+const Q=(id,level,question,options,correctAnswer)=>({id,question,options,correctAnswer,level,lesson:LESSON});
+/* correctAnswer = شماره گزینه صحیح (۰=الف، ۱=ب، ۲=ج، ۳=د) */
+const QUESTION_BANK=[
+ // --- سؤال‌های اولیه (کلید طبق پاسخ‌نامه: ج ج ب د ب ج ج ج ب د) ---
+ Q(1,"easy","هسته خارجی حالت ............ و هسته داخلی حالت ............ دارد.",["جامد - جامد","جامد - مایع","مایع - جامد","مایع - مایع"],2),
+ Q(2,"medium","منشأ بیشتر آتشفشان‌ها مربوط به کدام قسمت از زمین است؟",["گوشته بالایی","گوشته زیرین","خمیرکره","هسته داخلی"],2),
+ Q(3,"medium","کدام یک از لایه‌های زمین به حالت مذاب می‌باشد؟",["هسته داخلی","هسته خارجی","گوشته","خمیرکره"],1),
+ Q(4,"harder","اگر بخواهیم از یک سمت زمین به سمت دیگر در درون زمین حرکت کنیم، باید از چند لایه عبور کرد و چه مسافتی (کیلومتر) طی کرد؟",["۱۰ لایه و ۶۴۰۰","۹ لایه و ۶۴۰۰","۱۰ لایه و ۱۲۸۰۰","۹ لایه و ۱۲۸۰۰"],3),
+ Q(5,"easy","هر چه به عمق زمین برویم، دما ..... و فشار ..... می‌شود.",["افزایش - کمتر","افزایش - بیشتر","کاهش - بیشتر","کاهش - کمتر"],1),
+ Q(6,"hard","دانشمندان بر چه اساسی ساختمان درونی زمین را به سه لایه (پوسته، گوشته، هسته) تقسیم کرده‌اند؟",["خواص فیزیکی","حالت مواد تشکیل‌دهنده","ترکیب شیمیایی","ضخامت هر لایه"],2),
+ Q(7,"harder","منشأ بیشتر زمین‌لرزه‌ها مربوط به کدام قسمت از زمین است؟",["گوشته بالایی","گوشته زیرین","خمیرکره","هسته داخلی"],2),
+ Q(8,"hard","مهم‌ترین روش کسب اطلاعات از درون زمین کدام است؟",["مواد آتشفشانی","نمونه‌برداری از اقیانوس‌ها","امواج لرزه‌ای","حفر چاه عمیق"],2),
+ Q(9,"hard","امواج لرزه‌ای درون زمین از سنگ‌های سخت و متراکم ..... و از سنگ‌های نرم و کم‌تراکم ..... عبور می‌کنند.",["کندتر - کندتر","تندتر - کندتر","کندتر - تندتر","تندتر - تندتر"],1),
+ Q(10,"harder","سرعت عبور امواج لرزه‌ای در ..... بیش‌تر از ..... و در ..... کم‌تر از ..... است.",["هسته خارجی - هسته داخلی - خمیرکره - گوشته زیرین","هسته خارجی - هسته داخلی - گوشته زیرین - سنگ‌کره","خمیرکره - سنگ‌کره - هسته خارجی - هسته داخلی","گوشته زیرین - هسته خارجی - خمیرکره - هسته داخلی"],3),
+ // --- سؤال‌های جدید ---
+ Q(11,"easy","بیرونی‌ترین لایه زمین کدام است؟",["پوسته","گوشته","هسته خارجی","هسته داخلی"],0),
+ Q(12,"easy","دانشمندان ساختمان درونی زمین را به چند لایه اصلی تقسیم می‌کنند؟",["۲ لایه","۳ لایه","۴ لایه","۵ لایه"],1),
+ Q(13,"easy","سنگ‌کره شامل کدام قسمت‌هاست؟",["پوسته و بخش بالایی گوشته","فقط هسته","گوشته زیرین و هسته","فقط خمیرکره"],0),
+ Q(14,"medium","ضخیم‌ترین لایه از سه لایه اصلی زمین کدام است؟",["پوسته","گوشته","هسته","همه برابرند"],1),
+ Q(15,"medium","داغ‌ترین قسمت زمین کجاست؟",["پوسته","گوشته بالایی","خمیرکره","هسته داخلی"],3),
+ Q(16,"medium","دستگاهی که امواج لرزه‌ای را ثبت می‌کند چه نام دارد؟",["دماسنج","لرزه‌نگار","فشارسنج","قطب‌نما"],1),
+ Q(17,"hard","خمیرکره بخشی از کدام لایه اصلی زمین است؟",["پوسته","گوشته","هسته خارجی","هسته داخلی"],1),
+ Q(18,"hard","هسته داخلی با وجود دمای بسیار زیاد، چرا جامد است؟",["چون دمایش کم است","چون فشار بسیار زیادی بر آن وارد می‌شود","چون از آب ساخته شده است","چون به سطح زمین نزدیک است"],1),
+ Q(19,"harder","چرا حفر چاه عمیق روش مناسبی برای شناخت همه لایه‌های زمین نیست؟",["چون زمین سنگ ندارد","چون عمق چاه‌ها در برابر فاصله تا مرکز زمین بسیار ناچیز است","چون چاه همیشه پر از آب است","چون زمین لایه ندارد"],1),
+ Q(20,"harder","کدام لایه از سه لایه اصلی زمین کم‌ترین ضخامت را دارد؟",["هسته","گوشته","پوسته","هر سه برابرند"],2)
+];
+
+/* ================= GAME STATE ================= */
+const $=id=>document.getElementById(id);
+const S={muted:false,gen:0,stage:0,qs:[],qi:0,cur:null,attempts:0,locked:true,timeLeft:STAGE_TIME,end:0,tm:null,
+  total:{score:0,ok:0,bad:0},st:{score:0,ok:0,bad:0},done:0,used:new Set(),shownScore:0};
+const TOTAL_Q=STAGES.reduce((a,s)=>a+s.n,0);
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const later=(fn,ms)=>{const g=S.gen;setTimeout(()=>{if(g===S.gen)fn()},ms)};
+
+/* بررسی صحت بانک سؤال */
+QUESTION_BANK.forEach(q=>{if(q.options.length!==4||q.correctAnswer<0||q.correctAnswer>3)console.error("سؤال نامعتبر:",q.id)});
+
+/* ================= SOUND SYSTEM (Web Audio) ================= */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(f,d,type="sine",t0=0,vol=.18,f2){
+  if(S.muted)return;const c=ac();if(!c)return;
+  const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05);
+}
+function noise(d,vol=.12,t0=0){
+  if(S.muted)return;const c=ac();if(!c)return;
+  const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),a=b.getChannelData(0);
+  for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);
+  const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=vol;s.connect(g);g.connect(c.destination);s.start(c.currentTime+t0);
+}
+const SND={
+  click:()=>tone(660,.08,"square",0,.08),
+  shoot:()=>{tone(300,.25,"triangle",0,.2,90);noise(.15,.1)},
+  correct:()=>[523,659,784].forEach((f,i)=>tone(f,.18,"triangle",i*.1)),
+  goal:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.25,"square",i*.09,.1));noise(1,.1,.1)},
+  wrong:()=>{tone(220,.25,"sawtooth",0,.08,140);tone(160,.3,"sine",.15,.1)},
+  stageEnd:()=>[392,523,659,523,784].forEach((f,i)=>tone(f,.2,"triangle",i*.12)),
+  medal:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.3,"sine",i*.13,.15)),
+  record:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.2,"square",i*.1,.09))
+};
+
+/* ================= STORAGE SYSTEM ================= */
+function loadBest(){try{return JSON.parse(sessionStorage.getItem("sciCupBest"))||{score:0,pct:0}}catch(e){return{score:0,pct:0}}}
+function saveBest(b){try{sessionStorage.setItem("sciCupBest",JSON.stringify(b))}catch(e){}}
+
+/* ================= UI FUNCTIONS ================= */
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
+function medalFor(p){return MEDALS.find(m=>p>=m.min)}
+function updateHud(){
+  const st=STAGES[S.stage];
+  $("hStage").textContent="مرحله "+fa(S.stage+1)+" از "+fa(STAGES.length);
+  $("hLevel").textContent="سطح "+st.name;
+  $("hOk").textContent=fa(S.total.ok);$("hBad").textContent=fa(S.total.bad);
+  $("hLeft").textContent=fa(TOTAL_Q-S.done);$("hBest").textContent=fa(loadBest().score);
+}
+function animateScore(to){
+  const from=S.shownScore,t0=performance.now();S.shownScore=to;
+  (function step(t){const k=Math.min(1,(t-t0)/600);$("hScore").textContent=fa(Math.round(from+(to-from)*k));if(k<1)requestAnimationFrame(step)})(t0);
+}
+function drawTimer(){
+  $("ringtxt").textContent=fa(S.timeLeft);
+  $("ringfg").style.strokeDashoffset=163.4*(1-S.timeLeft/STAGE_TIME);
+  const r=$("ring");r.className=S.timeLeft<=30?"low":S.timeLeft<=STAGE_TIME/2?"mid":"";
+  if(S.timeLeft<=10&&S.timeLeft>0)r.classList.add("warn");
+}
+function showMsg(text,withBtn,btnText,fn){
+  const m=$("msg"),b=$("act");
+  m.style.display=text?"block":"none";m.textContent=text||"";
+  b.style.display=withBtn?"inline-block":"none";
+  if(withBtn){b.textContent=btnText;b.onclick=()=>{SND.click();b.style.display="none";fn()}}
+}
+function shout(t){const s=$("shout");s.textContent=t;s.classList.remove("show");void s.offsetWidth;s.classList.add("show")}
+function confetti(n=60){
+  const cols=["#ff7aa8","#ffd84d","#7fd0ff","#9ee8c4","#c8b6ff","#ffb36b"];
+  for(let i=0;i<n;i++){const c=document.createElement("i");c.className="conf";
+    c.style.left=Math.random()*100+"vw";c.style.background=rnd(cols);
+    c.style.setProperty("--dx",(Math.random()*160-80)+"px");c.style.animationDuration=(1.6+Math.random()*1.6)+"s";
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3500)}
+}
+function burst(el,emojis,n=8){
+  const r=el.getBoundingClientRect();
+  for(let i=0;i<n;i++){const s=document.createElement("span");s.className="fx";s.textContent=rnd(emojis);
+    s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+r.height/2)+"px";
+    s.style.setProperty("--dx",(Math.random()*200-100)+"px");s.style.setProperty("--dy",(-60-Math.random()*120)+"px");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}
+}
+
+/* ================= GAME LOGIC ================= */
+function pickQuestions(stage){
+  const pool=shuffle(QUESTION_BANK.filter(q=>q.level===stage.key&&!S.used.has(q.id)));
+  const picked=pool.slice(0,stage.n);
+  picked.forEach(q=>S.used.add(q.id));
+  /* ترتیب گزینه‌ها تصادفی؛ شماره صحیح جدید محاسبه می‌شود */
+  return picked.map(q=>{
+    const idx=shuffle([0,1,2,3]);
+    return{...q,options:idx.map(i=>q.options[i]),correctAnswer:idx.indexOf(q.correctAnswer)};
+  });
+}
+function newGame(){
+  S.gen++;clearInterval(S.tm);
+  S.stage=0;S.total={score:0,ok:0,bad:0};S.done=0;S.used=new Set();S.shownScore=0;
+  $("hScore").textContent=fa(0);
+  startStage();
+}
+function startStage(){
+  S.gen++;
+  const st=STAGES[S.stage];
+  S.qs=pickQuestions(st);S.qi=0;S.st={score:0,ok:0,bad:0};S.timeLeft=STAGE_TIME;
+  const g=$("game");g.className="screen active s"+(S.stage+1);
+  $("gdeco").innerHTML=st.deco.split(" ").map((e,i)=>`<span style="top:${4+i*5}%;${i%2?"left":"right"}:${6+i*12}%">${e}</span>`).join("");
+  show("game");updateHud();drawTimer();
+  S.end=Date.now()+STAGE_TIME*1000;clearInterval(S.tm);S.tm=setInterval(tick,250);
+  loadQuestion();
+}
+function tick(){
+  S.timeLeft=Math.max(0,Math.ceil((S.end-Date.now())/1000));drawTimer();
+  if(S.timeLeft<=0){clearInterval(S.tm);S.done+=S.qs.length-S.qi-(S.locked&&S.qi<S.qs.length&&S.attempts>=MAX_ATTEMPTS?0:0);endStage()}
+}
+function loadQuestion(){
+  const q=S.cur=S.qs[S.qi];S.attempts=0;S.locked=false;
+  $("qcard").textContent=q.question;
+  const goal=$("goal");[...goal.querySelectorAll(".opt")].forEach(o=>o.remove());
+  q.options.forEach((t,i)=>{
+    const b=document.createElement("button");b.className="opt";b.dataset.i=i;
+    b.innerHTML=`<span class="l">${LETTERS[i]}</span><span>${fa(t)}</span>`;
+    b.addEventListener("click",()=>choose(i,b));goal.appendChild(b);
+  });
+  showMsg("");resetBall();updateHud();
+}
+function centerOf(el){const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}}
+function resetBall(){const b=$("ball");b.style.transition="none";b.style.transform="none";b.style.opacity=1}
+function shootBall(target,cb,miss){
+  const ball=$("ball"),a=centerOf(ball),t=centerOf(target);
+  void ball.offsetWidth;
+  ball.style.transition="transform .7s cubic-bezier(.3,.7,.4,1)";
+  ball.style.transform=`translate(${t.x-a.x+(miss?60:0)}px,${t.y-a.y}px) scale(.55) rotate(540deg)`;
+  later(()=>{ball.style.transition="opacity .15s";ball.style.opacity=0;cb()},720);
+}
+function choose(i,btn){
+  if(S.locked||btn.classList.contains("dead"))return;
+  S.locked=true;S.attempts++;ac();SND.click();SND.shoot();
+  showMsg("");
+  const ok=i===S.cur.correctAnswer;
+  shootBall(btn,()=>ok?onCorrect(btn):onWrong(btn),!ok);
+  if(!ok){ /* دروازه‌بان به سمت گزینه می‌رود */
+    const k=$("keeper"),gr=$("goal").getBoundingClientRect(),c=centerOf(btn);
+    k.style.left=(c.x-gr.left-20)+"px";k.style.top=(c.y-gr.top-22)+"px";
+  }
+}
+function onCorrect(btn){
+  const pts=S.attempts===1?100:50;
+  S.st.score+=pts;S.st.ok++;S.total.score+=pts;S.total.ok++;S.done++;
+  btn.classList.add("right");$("goal").classList.add("shake");setTimeout(()=>$("goal").classList.remove("shake"),700);
+  SND.correct();SND.goal();confetti(70);burst(btn,["⭐","✨","❤️","⭐"],10);
+  animateScore(S.total.score);updateHud();
+  const last=S.qi>=S.qs.length-1;
+  showMsg(rnd(PRAISE)+(pts===50?"  (۵۰ امتیاز)":"  (۱۰۰ امتیاز)"),true,last?"پایان مرحله 🏁":"سؤال بعدی ➡",nextQuestion);
+  S.locked=true;
+}
+function onWrong(btn){
+  S.st.bad++;S.total.bad++;SND.wrong();
+  btn.classList.add("shk","dead");setTimeout(()=>btn.classList.remove("shk"),500);
+  updateHud();
+  if(S.attempts<MAX_ATTEMPTS){
+    showMsg(rnd(WRONG),true,"🔄 دوباره تلاش کن",()=>{resetBall();$("keeper").style.left="50%";$("keeper").style.top="-30px";S.locked=false;showMsg("")});
+  }else{ /* پایان دو تلاش: نمایش پاسخ درست */
+    S.done++;
+    const right=$("goal").querySelectorAll(".opt")[S.cur.correctAnswer];right.classList.remove("dead");right.classList.add("right");
+    const last=S.qi>=S.qs.length-1;
+    showMsg("پاسخ درست مشخص شد؛ سؤال بعدی را با دقت بخوان! 💪",true,last?"پایان مرحله 🏁":"سؤال بعدی ➡",nextQuestion);
+  }
+}
+function nextQuestion(){
+  $("keeper").style.left="50%";$("keeper").style.top="-30px";
+  S.qi++;
+  if(S.qi>=S.qs.length){clearInterval(S.tm);endStage()}else loadQuestion();
+}
+function endStage(){
+  S.gen++;clearInterval(S.tm);S.locked=true;
+  const st=STAGES[S.stage],pct=Math.round(S.st.ok/st.n*100),m=medalFor(pct);
+  S.done=STAGES.slice(0,S.stage+1).reduce((a,s)=>a+s.n,0); /* سؤال‌های بی‌پاسخ هم کنار گذاشته می‌شوند */
+  $("srTitle").textContent="🏆 نتیجه مرحله "+fa(S.stage+1)+" ("+st.name+")";
+  $("srMedal").textContent=m.icon;$("srMsg").textContent=m.msg;
+  $("srScore").textContent=fa(S.st.score);$("srTime").textContent=fa(S.timeLeft)+" ثانیه";
+  $("srOk").textContent=fa(S.st.ok);$("srBad").textContent=fa(S.st.bad);$("srPct").textContent=fa(pct)+"٪";
+  const last=S.stage>=STAGES.length-1;
+  $("srNext").textContent=last?"🏆 مراسم اهدای جام":"مرحله بعد ⚽";
+  $("srNext").onclick=()=>{SND.click();if(last)showFinal();else{S.stage++;startStage()}};
+  show("stageRes");SND.stageEnd();setTimeout(SND.medal,700);confetti(30);
+}
+function showFinal(){
+  const pct=Math.round(S.total.ok/TOTAL_Q*100),m=medalFor(pct),best=loadBest();
+  const isNew=S.total.score>best.score;
+  const nb={score:Math.max(best.score,S.total.score),pct:Math.max(best.pct,pct)};saveBest(nb);
+  $("fMedal").textContent=m.icon;$("fMsg").textContent=m.msg;
+  $("fScore").textContent=fa(S.total.score);$("fPct").textContent=fa(pct)+"٪";
+  $("fOk").textContent=fa(S.total.ok);$("fBad").textContent=fa(S.total.bad);
+  $("fBest").textContent=fa(nb.score)+" امتیاز ("+fa(nb.pct)+"٪)";
+  $("newRec").style.display=isNew&&S.total.score>0?"block":"none";
+  show("final");confetti(120);SND.medal();if(isNew&&S.total.score>0)setTimeout(SND.record,900);
+}
+
+/* ================= EVENT LISTENERS ================= */
+$("startBtn").onclick=()=>{ac();SND.click();newGame()};
+$("helpBtn").onclick=()=>{ac();SND.click();$("modal").classList.add("show")};
+$("closeHelp").onclick=()=>{SND.click();$("modal").classList.remove("show");newGame()};
+$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.remove("show")};
+$("againBtn").onclick=()=>{SND.click();newGame()};
+$("homeBtn").onclick=()=>{SND.click();S.gen++;clearInterval(S.tm);show("welcome")};
+$("mute").onclick=()=>{S.muted=!S.muted;$("mute").textContent=S.muted?"🔇":"🔊";if(!S.muted){ac();SND.click()}};
+</script>
+</body>
+</html>
